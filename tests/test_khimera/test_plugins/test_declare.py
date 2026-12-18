@@ -8,6 +8,7 @@ See Also
 --------
 khimera.plugins.declare
 """
+
 # --- Silenced Errors ---
 # pylint: disable=unused-variable
 #   Test functions are used, but pylint does not detect it.
@@ -21,7 +22,6 @@ from khimera.plugins.declare import PluginModel
 from khimera.core.components import Component  # mocked
 from khimera.core.specifications import FieldSpec  # mocked
 from khimera.core.dependencies import DependencySpec  # mocked
-
 
 # --- Mock classes for testing ---------------------------------------------------------------------
 

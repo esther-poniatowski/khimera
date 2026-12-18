@@ -12,6 +12,7 @@ khimera.plugins.create.Plugin
     Class representing a plugin instance, which is a collection of components that adhere to a
     plugin model.
 """
+
 from abc import abstractmethod
 from typing import Optional, Callable, Iterable, TYPE_CHECKING
 

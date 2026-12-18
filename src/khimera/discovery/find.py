@@ -4,6 +4,7 @@ khimera.discovery.find
 
 Discovers plugins on the host application side.
 """
+
 from abc import ABC, abstractmethod
 import importlib.metadata
 from typing import Optional, List
@@ -12,7 +13,6 @@ from khimera.utils.factories import TypeConstrainedList
 from khimera.plugins.declare import PluginModel
 from khimera.plugins.create import Plugin
 from khimera.exceptions import PluginNotFoundError, AmbiguousLookupError
-
 
 # --- Plugin Entry Point ---------------------------------------------------------------------------
 

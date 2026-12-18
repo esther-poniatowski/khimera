@@ -8,6 +8,7 @@ See Also
 --------
 khimera.components.api
 """
+
 # --- Silenced Errors ---
 # pylint: disable=unused-variable
 #   Test functions are used, but pylint does not detect it.
@@ -20,7 +21,6 @@ from collections.abc import Callable
 import pytest
 
 from khimera.components.api import APIExtension, APIExtensionSpec
-
 
 # --- Tests for APIExtension (Component) -----------------------------------------------------------
 

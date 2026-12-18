@@ -86,7 +86,9 @@ class PluginValidator:
     def check_dependencies(self) -> None:
         """Check if all dependencies are satisfied in the plugin instance."""
         self.deps_unsatisfied = [
-            field for field, spec in self.model.dependencies.items() if not spec.validate(self.plugin)
+            field
+            for field, spec in self.model.dependencies.items()
+            if not spec.validate(self.plugin)
         ]
 
     def validate(self) -> ValidationResult:

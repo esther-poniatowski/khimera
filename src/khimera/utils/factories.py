@@ -33,11 +33,11 @@ beartype.door.is_bearable(obj: object, hint: object) -> bool
     elements when nested in `TypeConstrainedList` or `TypeConstrainedDict` instances. Erroneous
     mixed types might not be detected.
 """
+
 from collections import UserDict, UserList
 from typing import Generic, TypeVar, Optional, Iterable, Any, Dict, Tuple, SupportsIndex, overload
 
 from beartype.door import is_bearable
-
 
 KT = TypeVar("KT")
 """Type variable for the key type of a dictionary."""

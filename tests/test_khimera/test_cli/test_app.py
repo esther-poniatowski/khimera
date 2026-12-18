@@ -8,6 +8,7 @@ See Also
 --------
 khimera.cli.app.CliApp
 """
+
 # --- Silenced Errors ---
 # pylint: disable=unused-variable
 #   Reason: Test functions are not used directly by the test suite.

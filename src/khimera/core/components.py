@@ -13,6 +13,7 @@ khimera.utils.mixins.DeepCopyable
 khimera.utils.mixins.DeepComparable
     Mixin class for comparing objects by deep comparison.
 """
+
 from abc import ABC
 from typing import Optional, Type
 

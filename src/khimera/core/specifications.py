@@ -20,12 +20,12 @@ khimera.utils.mixins.DeepCopyable
 khimera.utils.mixins.DeepComparable
     Mixin class for comparing objects by deep comparison.
 """
+
 from abc import ABC, abstractmethod
 from typing import Optional, Type, TypeVar, Generic
 
 from khimera.utils.mixins import DeepCopyable, DeepComparable
 from khimera.core.components import Component
-
 
 # --- Abstract Specifications ----------------------------------------------------------------------
 

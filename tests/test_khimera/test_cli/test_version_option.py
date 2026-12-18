@@ -21,7 +21,10 @@ def test_version_option_prints_the_version_without_a_command(flag: str) -> None:
     environment = {**os.environ, "PYTHONPATH": str(SOURCE_ROOT)}
     result = subprocess.run(
         [sys.executable, "-m", "khimera", flag],
-        capture_output=True, text=True, env=environment, check=False,
+        capture_output=True,
+        text=True,
+        env=environment,
+        check=False,
     )
 
     assert result.returncode == 0, result.stderr

@@ -9,6 +9,7 @@ See Also
 khimera.core
 khimera.plugins.declare
 """
+
 # --- Silenced Errors ---
 # pylint: disable=disallowed-name
 #   Name `filter` is appropriate for the method in the `Plugin` class.

@@ -8,6 +8,7 @@ See Also
 --------
 khimera.management.validate
 """
+
 from typing import Any, Callable, Dict, List
 
 import pytest
@@ -18,7 +19,6 @@ from khimera.core.components import ComponentSet, Component
 from khimera.core.specifications import FieldSpec  # mocked
 from khimera.plugins.create import Plugin  # mocked
 from khimera.plugins.declare import PluginModel  # mocked
-
 
 # --- Tests for PluginValidator --------------------------------------------------------------------
 
@@ -403,10 +403,18 @@ def test_validate_recomputes_diagnostics_each_run(mocker: pytest_mock.MockFixtur
     validator = PluginValidator(mock_plugin)
     validator.missing = ["stale"]
 
-    mocker.patch.object(validator, "check_required", side_effect=lambda: setattr(validator, "missing", []))
-    mocker.patch.object(validator, "check_unique", side_effect=lambda: setattr(validator, "not_unique", []))
-    mocker.patch.object(validator, "check_unknown", side_effect=lambda: setattr(validator, "unknown", []))
-    mocker.patch.object(validator, "check_rules", side_effect=lambda: setattr(validator, "invalid", {}))
+    mocker.patch.object(
+        validator, "check_required", side_effect=lambda: setattr(validator, "missing", [])
+    )
+    mocker.patch.object(
+        validator, "check_unique", side_effect=lambda: setattr(validator, "not_unique", [])
+    )
+    mocker.patch.object(
+        validator, "check_unknown", side_effect=lambda: setattr(validator, "unknown", [])
+    )
+    mocker.patch.object(
+        validator, "check_rules", side_effect=lambda: setattr(validator, "invalid", {})
+    )
     mocker.patch.object(
         validator,
         "check_dependencies",

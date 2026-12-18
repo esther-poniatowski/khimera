@@ -15,6 +15,7 @@ khimera.utils.mixins.DeepCopyable
 khimera.utils.mixins.DeepComparable
     Mixin class for comparing objects by deep comparison.
 """
+
 # --- Silenced Errors ---
 # pylint: disable=disallowed-name
 #   Name `filter` is appropriate for the method in the `PluginModel` class.
@@ -26,7 +27,6 @@ from khimera.utils.mixins import DeepCopyable, DeepComparable
 from khimera.core.components import Component
 from khimera.core.specifications import Spec, FieldSpec
 from khimera.core.dependencies import DependencySpec
-
 
 # Type Aliases for `fields` and `dependencies` attributes in `PluginModel` class
 FieldSpecType: TypeAlias = TypeConstrainedDict[str, FieldSpec]

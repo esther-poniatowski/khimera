@@ -4,6 +4,7 @@ khimera.utils.mixins
 
 Mixin classes for common functionality in custom classes and objects with nested components.
 """
+
 import copy
 from typing import Self
 

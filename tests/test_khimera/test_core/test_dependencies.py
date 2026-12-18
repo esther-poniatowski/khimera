@@ -8,6 +8,7 @@ See Also
 --------
 khimera.core.dependencies
 """
+
 # --- Silenced Errors ---
 # pylint: disable=unused-variable
 #   Test functions are used, but pylint does not detect it.
@@ -18,7 +19,6 @@ import pytest
 
 from khimera.core.components import Component
 from khimera.core.dependencies import DependencySpec, PredicateDependency
-
 
 # --- Mock Classes ---------------------------------------------------------------------------------
 

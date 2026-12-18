@@ -8,6 +8,7 @@ See Also
 --------
 khimera.utils.factories
 """
+
 # --- Silenced Errors ---
 # pylint: disable=unused-variable
 #   Test functions are used, but pylint does not detect it.
@@ -18,7 +19,6 @@ from typing import Union, List, Type
 import pytest
 
 from khimera.utils.factories import TypeConstrainedList, TypeConstrainedDict
-
 
 # --- Tests for TypeConstrainedList ----------------------------------------------------------------
 

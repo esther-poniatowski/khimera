@@ -8,6 +8,7 @@ See Also
 --------
 khimera.components.assets
 """
+
 # --- Silenced Errors ---
 # pylint: disable=unused-variable
 #   Test functions are used, but pylint does not detect it.
@@ -19,7 +20,6 @@ import shutil  # for copying directories
 import pytest
 
 from khimera.components.assets import Asset, AssetSpec
-
 
 # --- Tests for Asset (Component) ------------------------------------------------------------------
 

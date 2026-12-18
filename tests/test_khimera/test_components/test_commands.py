@@ -8,6 +8,7 @@ See Also
 --------
 khimera.components.commands
 """
+
 # --- Silenced Errors ---
 # pylint: disable=unused-variable
 #   Test functions are used, but pylint does not detect it.
@@ -17,7 +18,6 @@ khimera.components.commands
 import pytest
 
 from khimera.components.commands import Command, CommandSpec
-
 
 # --- Tests for Command (Component) ----------------------------------------------------------------
 

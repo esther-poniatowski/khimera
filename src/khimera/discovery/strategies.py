@@ -9,13 +9,13 @@ See Also
 khimera.discovery.find
     Base classes for plugin discovery.
 """
+
 import importlib.metadata
 from typing import Optional
 
 from khimera.discovery.find import PluginFinder, PluginEntryPoint
 from khimera.plugins.create import Plugin
 from khimera.exceptions import KhimeraError
-
 
 # --- FromInstalledFinder --------------------------------------------------------------------------
 

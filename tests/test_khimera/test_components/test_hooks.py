@@ -8,6 +8,7 @@ See Also
 --------
 khimera.components.hooks
 """
+
 # --- Silenced Errors ---
 # pylint: disable=unused-variable
 #   Test functions are used, but pylint does not detect it.
@@ -21,7 +22,6 @@ from typing import Dict, Any
 import pytest
 
 from khimera.components.hooks import Hook, HookSpec
-
 
 # --- Tests for Hook (Component) -------------------------------------------------------------------
 

@@ -14,6 +14,7 @@ khimera.core.specifications.FieldSpec
 pathlib.Path
     Object-oriented filesystem paths.
 """
+
 from contextlib import AbstractContextManager
 import inspect
 from importlib.resources import files, as_file

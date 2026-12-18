@@ -5,6 +5,7 @@ khimera.cli.app
 Provides a custom CLI class which inherits from a `Typer` application, with additional methods for
 structured command registration.
 """
+
 from typing import Optional, Self, Dict, Callable
 
 import typer

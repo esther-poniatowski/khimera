@@ -9,6 +9,7 @@ See Also
 --------
 khimera.utils.mixins
 """
+
 # --- Silenced Errors ---
 # pylint: disable=unused-variable
 #   Test functions are used, but pylint does not detect it.
@@ -18,7 +19,6 @@ khimera.utils.mixins
 import pytest
 
 from khimera.utils.mixins import DeepCopyable, DeepComparable
-
 
 # --- Mock Class for Testing Mixins ----------------------------------------------------------------
 

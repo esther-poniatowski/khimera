@@ -31,6 +31,7 @@ khimera.discovery.strategies
 pytest_mock.MockFixture
     Mocking fixture for Pytest.
 """
+
 import importlib.metadata
 from typing import List, Optional
 
@@ -41,7 +42,6 @@ from khimera.discovery.strategies import FromInstalledFinder
 from khimera.plugins.create import Plugin
 from khimera.plugins.declare import PluginModel
 from khimera.exceptions import KhimeraError
-
 
 # --- Fixtures and Utilities -----------------------------------------------------------------------
 

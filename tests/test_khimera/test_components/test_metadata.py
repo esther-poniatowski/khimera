@@ -8,6 +8,7 @@ See Also
 --------
 khimera.components.metadata
 """
+
 # --- Silenced Errors ---
 # pylint: disable=unused-variable
 #   Test functions are used, but pylint does not detect it.
@@ -17,7 +18,6 @@ khimera.components.metadata
 import pytest
 
 from khimera.components.metadata import MetaData, MetaDataSpec
-
 
 # --- Tests for Metadata (Component) ---------------------------------------------------------------
 

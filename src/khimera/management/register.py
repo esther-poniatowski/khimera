@@ -4,6 +4,7 @@ khimera.management.register
 
 Registers plugins on the host application side.
 """
+
 from typing import Dict, List, TypeVar, Optional, Protocol, runtime_checkable
 import warnings
 

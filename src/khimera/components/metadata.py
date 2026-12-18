@@ -25,6 +25,7 @@ khimera.core.components.Component
 khimera.core.specifications.FieldSpec
     Abstract base class for defining constraints and validations for components in a plugin model.
 """
+
 from typing import Any, Optional
 
 from khimera.core.components import Component
