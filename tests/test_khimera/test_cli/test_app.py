@@ -159,7 +159,9 @@ def test_cli_invocation():
     """Test that the CLI can be invoked with no argument."""
     cli = CliApp()
     result = runner.invoke(cli)
-    assert not result.exit_code, "CLI invocation with no argument failed (O exit code)"
+    # Click gives this help the status of a usage error since the version 8.2.
+    assert result.exit_code in {0, 2}, "CLI invocation with no argument failed"
+    assert "Usage:" in result.output
 
 
 def test_cli_help():
