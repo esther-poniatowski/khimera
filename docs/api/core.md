@@ -37,18 +37,18 @@ Base class representing a component in a plugin, i.e. a unit of functionality or
 supported by the host application.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Unique name of the component in the plugin instance.
-  * **description** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Description of the component (e.g. purpose, usage).
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Unique name of the component in the plugin instance.
+  * **description** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Description of the component (e.g. purpose, usage).
 
 <a id="khimera.core.components.Component.plugin"></a>
 
-#### plugin *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)*
+#### plugin *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 Plugin instance name to which the component is attached, once registered.
 
 <a id="khimera.core.components.Component.category"></a>
 
-#### *property* category *: [Type](https://docs.python.org/3/library/typing.html#typing.Type)*
+#### *property* category *: [Type](https://docs.python.org/3/library/typing.html#typing.Type)[[Component](#khimera.core.components.Component)]*
 
 Category of the component.
 
@@ -149,8 +149,8 @@ Bases: [`ABC`](https://docs.python.org/3/library/abc.html#abc.ABC), [`Generic`](
 Base class representing constraints specifications for plugin components within a plugin model.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Unique name of the Spec in the plugin model.
-  * **description** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Description of the Spec.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Unique name of the Spec in the plugin model.
+  * **description** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Description of the Spec.
 
 <a id="khimera.core.specifications.Spec.validate"></a>
 
@@ -164,7 +164,7 @@ Validates a candidate object against the Spec. To be implemented by subclasses.
 * **Returns:**
   Whether the candidate object satisfies the specification.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 <a id="khimera.core.specifications.C"></a>
 
@@ -183,10 +183,10 @@ Bases: [`Spec`](#khimera.core.specifications.Spec)[[`C`](#khimera.core.specifica
 Specification of a field in the plugin that is supported by the host application.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Unique name of the field.
-  * **required** ([*bool*](https://docs.python.org/3/library/functions.html#bool) *,* *optional*) – Whether at least one component is required in the plugin under this name.
-  * **unique** ([*bool*](https://docs.python.org/3/library/functions.html#bool) *,* *optional*) – Whether the component must be unique in the plugin.
-  * **description** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Human-readable description of the field.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Unique name of the field.
+  * **required** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *optional*) – Whether at least one component is required in the plugin under this name.
+  * **unique** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *optional*) – Whether the component must be unique in the plugin.
+  * **description** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Human-readable description of the field.
 
 <a id="khimera.core.specifications.FieldSpec.COMPONENT_TYPE"></a>
 
@@ -202,7 +202,7 @@ Validate one component against the specification (narrower signature).
 
 <a id="khimera.core.specifications.FieldSpec.category"></a>
 
-#### *property* category *: [Type](https://docs.python.org/3/library/typing.html#typing.Type)[[Component](#khimera.core.components.Component)] | [None](https://docs.python.org/3/library/constants.html#None)*
+#### *property* category *: [Type](https://docs.python.org/3/library/typing.html#typing.Type)[[Component](#khimera.core.components.Component)] | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 Category of the specification.
 
@@ -244,10 +244,10 @@ Bases: [`Spec`](#khimera.core.specifications.Spec)[`Plugin`]
 Specification enforcing dependencies between several components in the plugin.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the specification.
-  * **fields** (*Iterable* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – Arbitrary number of field names in the model that are involved in the dependency
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the specification.
+  * **fields** (*Iterable* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Arbitrary number of field names in the model that are involved in the dependency
     relationship.
-  * **description** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Human-readable description of the specification.
+  * **description** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Human-readable description of the specification.
 
 <a id="khimera.core.dependencies.DependencySpec.validate"></a>
 
@@ -264,12 +264,12 @@ Bases: [`DependencySpec`](#khimera.core.dependencies.DependencySpec)
 Default dependency specification for a single dependent and dependency component.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the dependency specification.
-  * **predicate** (*Callable* *[* *...* *,* [*bool*](https://docs.python.org/3/library/functions.html#bool) *]*) – Validation rule, that admits any number of ComponentSet (named by their fields) and
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the dependency specification.
+  * **predicate** (*Callable* *[* *...* *,* [*bool*](https://docs.python.org/3/builtins/functions.html#bool) *]*) – Validation rule, that admits any number of ComponentSet (named by their fields) and
     returns a boolean indicating whether the dependencies are satisfied.
-  * **fields** (*Iterable* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – Arbitrary number of field names in the model that contain dependent and dependency
+  * **fields** (*Iterable* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Arbitrary number of field names in the model that contain dependent and dependency
     components.
-  * **description** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Human-readable description of the dependency.
+  * **description** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Human-readable description of the dependency.
 
 ### Examples
 

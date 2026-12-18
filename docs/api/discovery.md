@@ -20,14 +20,14 @@ Discovers plugins on the host application side.
 
 ### *class* khimera.discovery.find.PluginEntryPoint(name, value)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Represents an entry point for a plugin in the host application, inspired by the EntryPoint
 class from importlib.metadata.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the entry point.
-  * **value** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Reference pointing to a Plugin instance. Format: `package.module:object`.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the entry point.
+  * **value** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Reference pointing to a Plugin instance. Format: `package.module:object`.
 
 ### Examples
 
@@ -136,7 +136,7 @@ named, which allows to store multiple plugins of the same name but different ver
 
 <a id="khimera.discovery.find.PluginFinder.plugins"></a>
 
-#### plugins
+#### plugins *: [TypeConstrainedList](utils.md#khimera.utils.factories.TypeConstrainedList)[[Plugin](plugins.md#khimera.plugins.create.Plugin)]*
 
 All the discovered plugins.
 
@@ -163,8 +163,8 @@ Type checking is performed automatically by the TypeConstrainedList class.
 Get all plugins matching *name* and optionally *version*.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the plugin to get.
-  * **version** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Version of the plugin to get.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the plugin to get.
+  * **version** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Version of the plugin to get.
 * **Returns:**
   Plugins matching the criteria (may be empty).
 * **Return type:**
@@ -177,8 +177,8 @@ Get all plugins matching *name* and optionally *version*.
 Get exactly one plugin matching *name* and optionally *version*.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the plugin to get.
-  * **version** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Version of the plugin to get.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the plugin to get.
+  * **version** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Version of the plugin to get.
 * **Returns:**
   The single matching plugin.
 * **Return type:**
@@ -227,8 +227,8 @@ Typically, this strategy is triggered automatically by the host application itse
 \_\_init_\_.py file or by a CLI command that initializes the application.
 
 * **Parameters:**
-  * **app_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the application requiring plugin discovery.
-  * **entry_point_group** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Entry point group where external packages declare their entry points to plugins for the host
+  * **app_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the application requiring plugin discovery.
+  * **entry_point_group** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Entry point group where external packages declare their entry points to plugins for the host
     application. Defaults to `{app_name}.plugins`.
 
 ### Examples
@@ -280,9 +280,9 @@ Finds all installed plugins that declare entry points for the host application.
 * **Returns:**
   Entry points for the host application.
 * **Return type:**
-  List[[importlib.metadata.EntryPoint](https://docs.python.org/3/library/importlib.metadata.html#importlib.metadata.EntryPoint)]
+  [importlib.metadata.EntryPoints](https://docs.python.org/3/library/importlib.metadata.html#importlib.metadata.EntryPoints)
 * **Raises:**
-  [**RuntimeError**](https://docs.python.org/3/library/exceptions.html#RuntimeError) – If entry points retrial fails.
+  [**RuntimeError**](https://docs.python.org/3/builtins/exceptions.html#RuntimeError) – If entry points retrial fails.
 
 <a id="khimera.discovery.strategies.FromAPIFinder"></a>
 
@@ -303,7 +303,7 @@ application, when the user develops plugins locally.
 Any user can develop plugins for the host application, for instance in distinct modules stored
 in a specific directory of the  user’s project:
 
-```plaintext
+```text
 .
 ├── main.py
 └── plugins/
@@ -329,4 +329,4 @@ from plugins.plugin2 import Plugin2
 Discovers plugins specified by the user through the API.
 
 * **Raises:**
-  [**TypeError**](https://docs.python.org/3/library/exceptions.html#TypeError) – If a plugin loaded from the API is not an instance of Plugin.
+  [**TypeError**](https://docs.python.org/3/builtins/exceptions.html#TypeError) – If a plugin loaded from the API is not an instance of Plugin.

@@ -24,43 +24,43 @@ Validate the components of a plugin against its model.
 
 ### *class* khimera.management.validate.ValidationResult(missing=<factory>, unknown=<factory>, not_unique=<factory>, invalid=<factory>, deps_unsatisfied=<factory>)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Structured diagnostics produced by [`PluginValidator`](#khimera.management.validate.PluginValidator).
 
 <a id="khimera.management.validate.ValidationResult.missing"></a>
 
-#### missing *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### missing *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Required fields absent from the plugin instance.
 
 <a id="khimera.management.validate.ValidationResult.unknown"></a>
 
-#### unknown *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### unknown *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Fields present in the plugin but not declared in the model.
 
 <a id="khimera.management.validate.ValidationResult.not_unique"></a>
 
-#### not_unique *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### not_unique *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Fields constrained to a unique component that contain more than one.
 
 <a id="khimera.management.validate.ValidationResult.invalid"></a>
 
-#### invalid *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [list](https://docs.python.org/3/library/stdtypes.html#list)]*
+#### invalid *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [List](https://docs.python.org/3/library/typing.html#typing.List)[[Component](core.md#khimera.core.components.Component)]]*
 
 Mapping of field names to lists of components that failed rule validation.
 
 <a id="khimera.management.validate.ValidationResult.deps_unsatisfied"></a>
 
-#### deps_unsatisfied *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### deps_unsatisfied *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Dependency specifications that the plugin does not satisfy.
 
 <a id="khimera.management.validate.ValidationResult.is_valid"></a>
 
-#### *property* is_valid *: [bool](https://docs.python.org/3/library/functions.html#bool)*
+#### *property* is_valid *: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
 
 Whether the validation passed with no diagnostics.
 
@@ -68,7 +68,7 @@ Whether the validation passed with no diagnostics.
 
 ### *class* khimera.management.validate.PluginValidator(plugin)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Validates the components of a plugin instance against its model.
 
@@ -98,6 +98,8 @@ Check if components are unknown.
 #### check_rules()
 
 Validate the components of the plugin instance against the rules of the model.
+
+A field absent from the model has no rule: check_unknown reports it.
 
 <a id="khimera.management.validate.PluginValidator.check_dependencies"></a>
 
@@ -179,7 +181,7 @@ Resolve a naming conflict for *new*.
 
 ### *class* khimera.management.register.RaiseOnConflict
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Raises `PluginConflictError` when a conflict occurs.
 
@@ -187,11 +189,16 @@ Raises `PluginConflictError` when a conflict occurs.
 
 #### resolve(new)
 
+Refuse the new element.
+
+* **Raises:**
+  [**PluginConflictError**](exceptions.md#khimera.exceptions.PluginConflictError) – In every case, with the name of the element.
+
 <a id="khimera.management.register.OverrideOnConflict"></a>
 
 ### *class* khimera.management.register.OverrideOnConflict
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Replaces the existing element with the new one, emitting a warning.
 
@@ -199,11 +206,13 @@ Replaces the existing element with the new one, emitting a warning.
 
 #### resolve(new)
 
+Return the new element, which takes the place of the existing one.
+
 <a id="khimera.management.register.IgnoreOnConflict"></a>
 
 ### *class* khimera.management.register.IgnoreOnConflict
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Keeps the existing element and discards the new one, emitting a warning.
 
@@ -211,11 +220,13 @@ Keeps the existing element and discards the new one, emitting a warning.
 
 #### resolve(new)
 
+Discard the new element, by returning `None`.
+
 <a id="khimera.management.register.ConflictResolver"></a>
 
 ### *class* khimera.management.register.ConflictResolver(strategy=None)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Applies a `ConflictResolution` strategy to resolve conflicts.
 
@@ -238,7 +249,7 @@ Delegate conflict resolution to the configured strategy.
 
 ### *class* khimera.management.register.PluginRegistry(resolver=None, validator_type=<class 'khimera.management.validate.PluginValidator'>, enable_by_default=True)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Stores and manage plugins, resolve conflicts and provide components retrieval.
 
@@ -246,7 +257,7 @@ Stores and manage plugins, resolve conflicts and provide components retrieval.
   * **resolver** ([*ConflictResolver*](#khimera.management.register.ConflictResolver) *,* *optional*) – Applies a `ConflictResolution` strategy to resolve conflicts when registering plugins.
   * **validator_type** (*Type* *[*[*PluginValidator*](#khimera.management.validate.PluginValidator) *]* *,* *optional*) – Validator class to check the plugin structure and components against its model.
     Defaults to `PluginValidator`.
-  * **enable_by_default** ([*bool*](https://docs.python.org/3/library/functions.html#bool) *,* *optional*) – Whether to enable plugins by default when registering them. Defaults to `True`.
+  * **enable_by_default** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *optional*) – Whether to enable plugins by default when registering them. Defaults to `True`.
 
 ### Examples
 
@@ -263,7 +274,8 @@ Define a plugin with two components:
 >>> def plugin_hook(arg) -> bool:
 ...     print(arg)
 >>> plugin.add('hook', Hook(name="my_hook", callable=plugin_hook))
->>> plugin.add('input_file', Asset(name="logo", package="my_package", file_path="assets/logo.png"))
+>>> plugin.add('input_file',
+...            Asset(name="logo", package="my_package", file_path="assets/logo.png"))
 ```
 
 Register the plugin in the registry:
@@ -307,9 +319,9 @@ in the get method.
 Retrieve all the components under a specific key, optionally by name and enabled status.
 
 * **Parameters:**
-  * **key** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Field containing the component(s) to retrieve (i.e. as specified in the model).
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Name of one specific component to retrieve (i.e. as registered in the plugin).
-  * **enabled_only** ([*bool*](https://docs.python.org/3/library/functions.html#bool) *,* *default=True*) – Whether to retrieve only components from enabled plugins.
+  * **key** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Field containing the component(s) to retrieve (i.e. as specified in the model).
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Name of one specific component to retrieve (i.e. as registered in the plugin).
+  * **enabled_only** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *default=True*) – Whether to retrieve only components from enabled plugins.
 * **Returns:**
   All the components registered under this key, matching the name if provided, and
   enabled if requested.
@@ -323,7 +335,7 @@ Retrieve all the components under a specific key, optionally by name and enabled
 Enable a plugin to make all its components available via the get method.
 
 * **Parameters:**
-  **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the plugin to enable.
+  **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the plugin to enable.
 * **Raises:**
   [**PluginNotFoundError**](exceptions.md#khimera.exceptions.PluginNotFoundError) – If the plugin is not registered (i.e. cannot be enabled).
 
@@ -334,7 +346,7 @@ Enable a plugin to make all its components available via the get method.
 Disable a plugin to prevent its components from being retrieved via the get method.
 
 * **Parameters:**
-  **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the plugin to disable.
+  **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the plugin to disable.
 
 <a id="khimera.management.register.PluginRegistry.register"></a>
 

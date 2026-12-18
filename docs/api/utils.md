@@ -51,8 +51,8 @@ Generate an error message for an invalid item.
 
 * **Parameters:**
   * **item** (*Any*) – Item to check the type of.
-  * **expected_type** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Expected type for the item, under the form of a single type or a complex type hint.
-  * **spec** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Specification of the item, used to generate a more informative error message.
+  * **expected_type** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Expected type for the item, under the form of a single type or a complex type hint.
+  * **spec** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Specification of the item, used to generate a more informative error message.
 
 <a id="khimera.utils.factories.TypeConstrainedList"></a>
 
@@ -63,7 +63,7 @@ Bases: [`UserList`](https://docs.python.org/3/library/collections.html#collectio
 List subclass that constrains the type of its elements.
 
 * **Parameters:**
-  * **value_type** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Allowed type(s) for the list elements, under the form of a single type of a complex type
+  * **value_type** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Allowed type(s) for the list elements, under the form of a single type of a complex type
     hint. Multiple types can be allowed using a Union type.
   * **data** (*List* *[*[*VT*](#khimera.utils.factories.VT) *]*) – Underlying list data, inherited from UserList.
 
@@ -115,7 +115,7 @@ Allow complex types with expressive type hints:
 Initialize the list with the type of its elements.
 
 * **Parameters:**
-  * **value_type** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Expected type(s) or type hint (including Union types) for the list elements.
+  * **value_type** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Expected type(s) or type hint (including Union types) for the list elements.
   * **data** (*Iterable* *[*[*VT*](#khimera.utils.factories.VT) *]* *,* *optional*) – Initial data to populate the list with.
 
 <a id="khimera.utils.factories.TypeConstrainedList.is_valid"></a>
@@ -155,9 +155,9 @@ Bases: [`UserDict`](https://docs.python.org/3/library/collections.html#collectio
 Dictionary subclass that constrains the types of keys and values.
 
 * **Parameters:**
-  * **key_type** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Allowed type(s) for the dictionary keys, under the form of a single type of a complex type
+  * **key_type** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Allowed type(s) for the dictionary keys, under the form of a single type of a complex type
     hint. Multiple types can be allowed using a Union type.
-  * **value_type** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Allowed type(s) for the dictionary values.
+  * **value_type** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Allowed type(s) for the dictionary values.
   * **data** (*Dict* *[*[*KT*](#khimera.utils.factories.KT) *,* [*VT*](#khimera.utils.factories.VT) *]*) – Underlying dictionary data, inherited from UserDict.
 
 ### Examples
@@ -201,8 +201,8 @@ Allow multiple types for keys and values:
 Initialize the dictionary with the types of its keys and values.
 
 * **Parameters:**
-  * **key_type** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Expected type(s) or type hint (including Union types) for the dictionary keys.
-  * **value_type** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Expected type(s) or type hint (including Union types) for the dictionary values.
+  * **key_type** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Expected type(s) or type hint (including Union types) for the dictionary keys.
+  * **value_type** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Expected type(s) or type hint (including Union types) for the dictionary values.
   * **data** (*Dict* *[*[*KT*](#khimera.utils.factories.KT) *,* [*VT*](#khimera.utils.factories.VT) *]* *,* *optional*) – Initial data to populate the dictionary with.
 
 <a id="khimera.utils.factories.TypeConstrainedDict.is_valid_key"></a>
@@ -264,7 +264,7 @@ Mixin classes for common functionality in custom classes and objects with nested
 
 ### *class* khimera.utils.mixins.DeepCopyable
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Mixin class for creating deep copies of objects.
 
@@ -282,7 +282,7 @@ Create a deep copy of the object, creating copies of all its nested components.
 
 ### *class* khimera.utils.mixins.DeepComparable
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Mixin class for comparing objects by deep comparison.
 

@@ -47,9 +47,9 @@ Bases: [`Component`](core.md#khimera.core.components.Component)
 Represents metadata specified in a plugin instance.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the metadata field.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the metadata field.
   * **value** (*Any*) – Value of the metadata.
-  * **description** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Human-readable description.
+  * **description** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Human-readable description.
 
 <a id="khimera.components.metadata.MetaDataSpec"></a>
 
@@ -60,11 +60,11 @@ Bases: [`FieldSpec`](core.md#khimera.core.specifications.FieldSpec)[[`MetaData`]
 Declare metadata expected by the host application in the plugin model.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the metadata field.
-  * **valid_type** ([*type*](https://docs.python.org/3/library/functions.html#type)) – Type of the metadata value expected by the host application.
-  * **required** ([*bool*](https://docs.python.org/3/library/functions.html#bool) *,* *optional*) – Whether the metadata is required.
-  * **unique** ([*bool*](https://docs.python.org/3/library/functions.html#bool) *,* *optional*) – Whether the metadata admits a single value. Defaults to `True`.
-  * **description** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Human-readable description.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the metadata field.
+  * **valid_type** ([*type*](https://docs.python.org/3/builtins/functions.html#type)) – Type of the metadata value expected by the host application.
+  * **required** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *optional*) – Whether the metadata is required.
+  * **unique** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *optional*) – Whether the metadata admits a single value. Defaults to `True`.
+  * **description** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Human-readable description.
 
 ### Notes
 
@@ -117,14 +117,14 @@ Represents a command in the host application’s CLI, optionally nested in a pre
 sub-command group.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the command.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the command.
   * **func** (*Callable*) – Function or method to be executed when the command is invoked.
-  * **group** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Name of the sub-command group where the command will be nested.
+  * **group** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Name of the sub-command group where the command will be nested.
     If not provided, the command will be a top-level command, if allowed by the host
     application.
     If the group names does not match any predefined group in the host application, a new group
     will be created, if allowed by the host application.
-  * **description** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Human-readable description.
+  * **description** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Human-readable description.
 
 <a id="khimera.components.commands.CommandSpec"></a>
 
@@ -136,13 +136,13 @@ Declare constraints that the commands of the plugins must satisfy to be accepted
 application’s CLI.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the field.
-  * **groups** (*Set* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]* *,* *optional*) – Allowed sub-command groups where new commands can be nested.
-  * **admits_new_groups** ([*bool*](https://docs.python.org/3/library/functions.html#bool) *,* *optional*) – Whether the plugin can add new sub-command groups. Defaults to `True`.
-  * **admits_top_level** ([*bool*](https://docs.python.org/3/library/functions.html#bool) *,* *optional*) – Whether the plugin can add top-level commands. Defaults to `True`.
-  * **required** ([*bool*](https://docs.python.org/3/library/functions.html#bool) *,* *optional*) – Whether the field is required.
-  * **unique** ([*bool*](https://docs.python.org/3/library/functions.html#bool) *,* *optional*) – Whether the field admits a single command. Defaults to `False`.
-  * **description** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Human-readable description.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the field.
+  * **groups** (*Set* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]* *,* *optional*) – Allowed sub-command groups where new commands can be nested.
+  * **admits_new_groups** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *optional*) – Whether the plugin can add new sub-command groups. Defaults to `True`.
+  * **admits_top_level** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *optional*) – Whether the plugin can add top-level commands. Defaults to `True`.
+  * **required** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *optional*) – Whether the field is required.
+  * **unique** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *optional*) – Whether the field admits a single command. Defaults to `False`.
+  * **description** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Human-readable description.
 
 ### Notes
 
@@ -194,9 +194,9 @@ Bases: [`Component`](core.md#khimera.core.components.Component)
 Represents an API extension (function, class) to enrich the host application.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the extension.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the extension.
   * **extension** (*Callable* *or* *Type*) – Function or class to extend the host application’s API.
-  * **description** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Human-readable description.
+  * **description** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Human-readable description.
 
 <a id="khimera.components.api.APIExtensionSpec"></a>
 
@@ -207,15 +207,15 @@ Bases: [`FieldSpec`](core.md#khimera.core.specifications.FieldSpec)[[`APIExtensi
 Declare an API extension allowed in the host application.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the field.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the field.
   * **valid_types** (*Tuple* *of* *Types* *,* *optional*) – Type(s) of the extension expected by the host application. If a tuple is provided, the
     extension must be an instance of one of the types. If not provided, any type is accepted.
-  * **check_inheritance** ([*bool*](https://docs.python.org/3/library/functions.html#bool) *,* *optional*) – Determines the type of check to perform relative to the valid type.
+  * **check_inheritance** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *optional*) – Determines the type of check to perform relative to the valid type.
     If True, check whether the extension is a subclass of the valid class.
     If False (default), check whether the extension is an instance of the valid class.
-  * **required** ([*bool*](https://docs.python.org/3/library/functions.html#bool) *,* *optional*) – Whether the field is required.
-  * **unique** ([*bool*](https://docs.python.org/3/library/functions.html#bool) *,* *optional*) – Whether the field admits a single extension. Defaults to `False`.
-  * **description** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Human-readable description.
+  * **required** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *optional*) – Whether the field is required.
+  * **unique** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *optional*) – Whether the field admits a single extension. Defaults to `False`.
+  * **description** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Human-readable description.
 
 ### Examples
 
@@ -296,13 +296,13 @@ Classes defining hooks in plugin models and instances.
 
 ### *class* khimera.components.hooks.HookParameter(name, annotation)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Normalized description of one positional hook parameter.
 
 <a id="khimera.components.hooks.HookParameter.name"></a>
 
-#### name *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="khimera.components.hooks.HookParameter.annotation"></a>
 
@@ -312,25 +312,25 @@ Normalized description of one positional hook parameter.
 
 ### *class* khimera.components.hooks.HookSignature(positional, keyword_only, has_var_positional, has_var_keyword, return_annotation)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Stable hook-signature contract used during validation.
 
 <a id="khimera.components.hooks.HookSignature.positional"></a>
 
-#### positional *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[HookParameter](#khimera.components.hooks.HookParameter), ...]*
+#### positional *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[HookParameter](#khimera.components.hooks.HookParameter), ...]*
 
 <a id="khimera.components.hooks.HookSignature.keyword_only"></a>
 
-#### keyword_only *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]*
+#### keyword_only *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]*
 
 <a id="khimera.components.hooks.HookSignature.has_var_positional"></a>
 
-#### has_var_positional *: [bool](https://docs.python.org/3/library/functions.html#bool)*
+#### has_var_positional *: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
 
 <a id="khimera.components.hooks.HookSignature.has_var_keyword"></a>
 
-#### has_var_keyword *: [bool](https://docs.python.org/3/library/functions.html#bool)*
+#### has_var_keyword *: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
 
 <a id="khimera.components.hooks.HookSignature.return_annotation"></a>
 
@@ -345,9 +345,9 @@ Bases: [`Component`](core.md#khimera.core.components.Component)
 Represents a hook to be executed by the host application.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the hook.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the hook.
   * **func** (*Callable*) – Function or method to be executed when the hook is triggered.
-  * **description** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Human-readable description.
+  * **description** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Human-readable description.
 
 #### WARNING
 The hook function must be annotated with type hints. This is necessary to match the expected
@@ -362,16 +362,16 @@ Bases: [`FieldSpec`](core.md#khimera.core.specifications.FieldSpec)[[`Hook`](#kh
 Declare a hook expected by the host application.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the hook field.
-  * **arg_types** (*OrderedDict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Type* *]*) – Expected names and types of positional arguments, in order.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the hook field.
+  * **arg_types** (*OrderedDict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Type* *]*) – Expected names and types of positional arguments, in order.
     If the argument passed at initialization is a bare dictionary, it will be converted to an
     OrderedDict to ensure consistent ordering.
-  * **allow_var_args** ([*bool*](https://docs.python.org/3/library/functions.html#bool) *,* *optional*) – Allow arbitrary positional arguments.
-  * **allow_var_kwargs** ([*bool*](https://docs.python.org/3/library/functions.html#bool) *,* *optional*) – Allow arbitrary keyword arguments.
+  * **allow_var_args** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *optional*) – Allow arbitrary positional arguments.
+  * **allow_var_kwargs** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *optional*) – Allow arbitrary keyword arguments.
   * **return_type** (*Type* *or* *Tuple* *[**Type* *,*  *...* *]* *,* *optional*) – Expected return type(s). If None, the function should not return anything.
-  * **required** ([*bool*](https://docs.python.org/3/library/functions.html#bool) *,* *optional*) – Whether the hook is required.
-  * **unique** ([*bool*](https://docs.python.org/3/library/functions.html#bool) *,* *optional*) – Whether the field admits a single hook. Defaults to `True`.
-  * **description** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Human-readable description.
+  * **required** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *optional*) – Whether the hook is required.
+  * **unique** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *optional*) – Whether the field admits a single hook. Defaults to `True`.
+  * **description** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Human-readable description.
 
 ### Notes
 
@@ -446,7 +446,7 @@ Validate if a function matches the signature constraints.
 * **Returns:**
   True if the function matches the constraints, False otherwise.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 <a id="khimera.components.hooks.HookSpec.check_output"></a>
 
@@ -486,9 +486,9 @@ Bases: [`Component`](core.md#khimera.core.components.Component)
 Represents a static resource to provide to the host application.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the asset.
-  * **file_path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Path to the resource file, relative to the package root.
-  * **package** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* *ModuleType* *,* *optional*) – 
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the asset.
+  * **file_path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Path to the resource file, relative to the package root.
+  * **package** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* *ModuleType* *,* *optional*) – 
 
     Name of the package where the resource is located. It can be either a string representing a
     package name or a module object (e.g., \_\_name_\_).
@@ -502,7 +502,7 @@ Represents a static resource to provide to the host application.
     If not provided, the package is inferred from the caller’s module where the Asset
     instance is created (\_\_module_\_ attribute), which is assumed to be the file where the
     plugin is defined.
-  * **description** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Human-readable description.
+  * **description** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Human-readable description.
 
 ### Notes
 
@@ -584,12 +584,12 @@ Bases: [`FieldSpec`](core.md#khimera.core.specifications.FieldSpec)[[`Asset`](#k
 Declare an asset expected by the host application.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the field.
-  * **file_ext** (*Tuple* *of* [*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Allowed file extensions for the asset, corresponding to file formats that are supported by
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the field.
+  * **file_ext** (*Tuple* *of* [*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Allowed file extensions for the asset, corresponding to file formats that are supported by
     the host application. If not provided, any extension is accepted.
-  * **required** ([*bool*](https://docs.python.org/3/library/functions.html#bool) *,* *optional*) – Whether the field is required.
-  * **unique** ([*bool*](https://docs.python.org/3/library/functions.html#bool) *,* *optional*) – Whether the field admits a single asset. Defaults to `True`.
-  * **description** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Human-readable description.
+  * **required** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *optional*) – Whether the field is required.
+  * **unique** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *optional*) – Whether the field admits a single asset. Defaults to `True`.
+  * **description** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Human-readable description.
 
 ### Notes
 

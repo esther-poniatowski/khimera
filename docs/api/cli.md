@@ -27,7 +27,7 @@ Extends Typer with additional functionality for structured command registration.
 
 * **Parameters:**
   * **app** (*typer.Typer* *,* *optional*) – Existing Typer instance to wrap. If None, a new Typer instance is created.
-  * **\*\*kwargs** – Additional keyword arguments to pass to the Typer constructor.
+  * **\*\*kwargs** ([*Any*](https://docs.python.org/3/library/typing.html#typing.Any)) – Additional keyword arguments to pass to the Typer constructor.
   * **Usage**
   * **-----**
   * **application** (*To define a main*)
@@ -167,7 +167,7 @@ Check if a command exists, either in the main app or in a specified group.
 Retrieve a command group by name.
 
 * **Parameters:**
-  **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the command group to retrieve.
+  **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the command group to retrieve.
 * **Returns:**
   Instance corresponding to the command group. None if not found.
 * **Return type:**
@@ -180,16 +180,16 @@ Retrieve a command group by name.
 Registers a command group, either an existing Typer instance or a new empty one.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the command group.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the command group.
   * **sub_app** (*typer.Typer* *,* *optional*) – Typer instance to be used as the command group. If None, a new Typer instance is
     created.
-  * **help_msg** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Help message for the command group.
+  * **help_msg** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Help message for the command group.
 * **Returns:**
   Instance of the command group, to allow fluent construction.
 * **Return type:**
   [CliApp](#khimera.cli.app.CliApp)
 * **Raises:**
-  [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If a command group already exists under the given name.
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If a command group already exists under the given name.
 
 > **See also**
 >
@@ -206,11 +206,11 @@ Dynamically register a command inside a specific group.
 
 * **Parameters:**
   * **function** (*callable*) – Function to be executed when the command is triggered.
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the command.
-  * **in_group** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Name of the group the command belongs to. If not specified, the command is added to the
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the command.
+  * **in_group** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Name of the group the command belongs to. If not specified, the command is added to the
     main application.
 * **Raises:**
-  [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If the command group does not exist.
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If the command group does not exist.
 
 > **See also**
 >

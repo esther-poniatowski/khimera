@@ -39,8 +39,8 @@ Bases: [`DeepCopyable`](utils.md#khimera.utils.mixins.DeepCopyable), [`DeepCompa
 Represents a plugin model specifying the expected structure and components of a plugin.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the model.
-  * **version** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Version of the model.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the model.
+  * **version** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Version of the model.
 
 ### Examples
 
@@ -117,7 +117,7 @@ declared via the same add method and retrieved via the same get method.
 
 <a id="khimera.plugins.declare.PluginModel.specs"></a>
 
-#### *property* specs *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Spec](core.md#khimera.core.specifications.Spec)]*
+#### *property* specs *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Spec](core.md#khimera.core.specifications.Spec)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)]]*
 
 All specifications in the plugin model (combined category and dependency fields).
 
@@ -134,9 +134,9 @@ Declares a Spec in the plugin model.
 * **Return type:**
   Self
 * **Raises:**
-  * [**TypeError**](https://docs.python.org/3/library/exceptions.html#TypeError) – If the spec is not a subclass of Spec supported by the plugin model (either
+  * [**TypeError**](https://docs.python.org/3/builtins/exceptions.html#TypeError) – If the spec is not a subclass of Spec supported by the plugin model (either
         FieldSpec or DependencySpec).
-  * [**KeyError**](https://docs.python.org/3/library/exceptions.html#KeyError) – If a field with the same name is already declared in the plugin model
+  * [**KeyError**](https://docs.python.org/3/builtins/exceptions.html#KeyError) – If a field with the same name is already declared in the plugin model
         (category and dependency specs are unique by name).
 
 <a id="khimera.plugins.declare.PluginModel.remove"></a>
@@ -146,13 +146,13 @@ Declares a Spec in the plugin model.
 Remove a spec from the plugin model by name.
 
 * **Parameters:**
-  **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Key of the spec to remove from the plugin model.
+  **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Key of the spec to remove from the plugin model.
 * **Returns:**
   Updated plugin model instance, for method chaining.
 * **Return type:**
   Self
 * **Raises:**
-  [**KeyError**](https://docs.python.org/3/library/exceptions.html#KeyError) – If the spec with the given name is not found in the plugin model.
+  [**KeyError**](https://docs.python.org/3/builtins/exceptions.html#KeyError) – If the spec with the given name is not found in the plugin model.
 
 <a id="khimera.plugins.declare.PluginModel.get"></a>
 
@@ -168,18 +168,18 @@ Filter the fields in the plugin model based on various criteria.
 
 * **Parameters:**
   * **category** (*Type* *[*[*Component*](core.md#khimera.core.components.Component) *]* *,* *optional*) – Category of the fields to retain. If not provided, all categories are considered.
-  * **unique** ([*bool*](https://docs.python.org/3/library/functions.html#bool) *,* *optional*) – If True, retain only fields that admit a unique component.
+  * **unique** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *optional*) – If True, retain only fields that admit a unique component.
     If False, retain only fields that admit multiple components.
     If None (default), this criterion is not applied.
-  * **required** ([*bool*](https://docs.python.org/3/library/functions.html#bool) *,* *optional*) – If True, retain only required fields.
+  * **required** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *optional*) – If True, retain only required fields.
     If False, retain only optional fields.
     If None (default), this criterion is not applied.
-  * **custom_filter** (*Callable* *[* *[*[*FieldSpec*](core.md#khimera.core.specifications.FieldSpec) *]* *,* [*bool*](https://docs.python.org/3/library/functions.html#bool) *]* *,* *optional*) – Custom function for more complex filtering logic.
+  * **custom_filter** (*Callable* *[* *[*[*FieldSpec*](core.md#khimera.core.specifications.FieldSpec) *]* *,* [*bool*](https://docs.python.org/3/builtins/functions.html#bool) *]* *,* *optional*) – Custom function for more complex filtering logic.
     It should take a FieldSpec and returns a boolean.
 * **Returns:**
   Fields that meet all the specified criteria.
 * **Return type:**
-  Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), [FieldSpec](core.md#khimera.core.specifications.FieldSpec)]
+  Dict[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [FieldSpec](core.md#khimera.core.specifications.FieldSpec)]
 
 ### Examples
 
@@ -222,9 +222,9 @@ Represents the components provided by a plugin to the host application.
 
 * **Parameters:**
   * **model** ([*PluginModel*](#khimera.plugins.declare.PluginModel)) – Plugin model specifying the expected structure and components of the plugin.
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the plugin.
-  * **version** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Version of the plugin.
-  * **\*\*kwargs** – Initial components to add to the plugin, keyed by field name.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the plugin.
+  * **version** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Version of the plugin.
+  * **\*\*kwargs** ([*Component*](core.md#khimera.core.components.Component)) – Initial components to add to the plugin, keyed by field name.
 
 ### Examples
 
@@ -262,7 +262,8 @@ Provide a specific static resource processed by the host application (‘input_f
 the model):
 
 ```pycon
->>> plugin.add('input_file', Asset(name='my_input', package="my_pkg", file_path="assets/logo.png"))
+>>> plugin.add('input_file',
+...            Asset(name='my_input', package="my_pkg", file_path="assets/logo.png"))
 ```
 
 ### Notes
@@ -287,7 +288,7 @@ Implications:
 Add a component to one of the specified fields in the plugin model.
 
 * **Parameters:**
-  * **key** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Key of the field as defined in the plugin model.
+  * **key** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Key of the field as defined in the plugin model.
   * **comp** ([*Component*](core.md#khimera.core.components.Component)) – Component to add to the plugin.
 * **Returns:**
   Updated plugin instance, for method chaining.
@@ -295,7 +296,7 @@ Add a component to one of the specified fields in the plugin model.
   Self
 * **Raises:**
   * [**ComponentError**](exceptions.md#khimera.exceptions.ComponentError) – If a component with the same name already exists for the given key.
-  * [**TypeError**](https://docs.python.org/3/library/exceptions.html#TypeError) – If the comp argument is not a subclass of Component. Automatically raised by the
+  * [**TypeError**](https://docs.python.org/3/builtins/exceptions.html#TypeError) – If the comp argument is not a subclass of Component. Automatically raised by the
         TypeConstrainedList class when adding the component to the list of components.
 
 <a id="khimera.plugins.create.Plugin.remove"></a>
@@ -305,8 +306,8 @@ Add a component to one of the specified fields in the plugin model.
 Remove a component or all components for a specific key from the plugin.
 
 * **Parameters:**
-  * **key** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Key of the field as defined in the plugin model.
-  * **comp_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Name of the specific component to remove. If not provided, all components for the
+  * **key** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Key of the field as defined in the plugin model.
+  * **comp_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Name of the specific component to remove. If not provided, all components for the
     key are removed.
 * **Returns:**
   Updated plugin instance, for method chaining.
@@ -323,7 +324,7 @@ Remove a component or all components for a specific key from the plugin.
 Get the components of the plugin for a specific field.
 
 * **Parameters:**
-  **key** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Key of the field in the plugin instance.
+  **key** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Key of the field in the plugin instance.
 * **Returns:**
   Components of the plugin stored for the specified field.
 * **Return type:**
@@ -336,11 +337,11 @@ Get the components of the plugin for a specific field.
 Get the names of the components for a specific field.
 
 * **Parameters:**
-  **key** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Key of the field in the plugin instance.
+  **key** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Key of the field in the plugin instance.
 * **Returns:**
   Names of the components stored for the specified field.
 * **Return type:**
-  [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 <a id="khimera.plugins.create.Plugin.filter"></a>
 
@@ -353,4 +354,4 @@ Get the components of the plugin, optionally filtered by category.
 * **Returns:**
   Components of the plugin, filtered by category if provided.
 * **Return type:**
-  [TypeConstrainedDict](utils.md#khimera.utils.factories.TypeConstrainedDict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [ComponentSet](core.md#khimera.core.components.ComponentSet)]
+  [TypeConstrainedDict](utils.md#khimera.utils.factories.TypeConstrainedDict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [ComponentSet](core.md#khimera.core.components.ComponentSet)]
