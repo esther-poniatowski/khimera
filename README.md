@@ -84,8 +84,8 @@ plugin.add("commands", my_command_component)
 | ----- | ------- |
 | [Installation](docs/guide/installation.md) | Prerequisites, pip/conda/source setup |
 | [Usage](docs/guide/usage.md) | Workflows and detailed examples |
-| [Architecture](docs/architecture.md) | Design, module organization |
-| [Dependencies](docs/dependencies.md) | Dependency graph |
+| [Architecture](docs/internals/architecture.md) | Design, module organization |
+| [Dependencies](docs/internals/dependencies.md) | Dependency graph |
 
 Full API documentation and rendered guides are also available at
 [esther-poniatowski.github.io/khimera](https://esther-poniatowski.github.io/khimera/).

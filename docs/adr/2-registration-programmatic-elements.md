@@ -211,7 +211,7 @@ registrator.register_service("plugin-function", plugin_function)
 
 ### Related Decisions
 
-- [ADR-0001](./0001-plugin-declaration.md): Plugin Declaration and Resources
+- [ADR-0001](./1-plugin-declaration.md): Plugin Declaration and Resources
 
 ### References and Resources
 

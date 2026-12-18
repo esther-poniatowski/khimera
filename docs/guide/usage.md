@@ -386,5 +386,5 @@ from khimera.exceptions import (
 
 ## Next Steps
 
-- [Architecture](../architecture.md) -- Design and module organization.
+- [Architecture](../internals/architecture.md) -- Design and module organization.
 - [API Reference](../api/index.md) -- Full Python API documentation.

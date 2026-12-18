@@ -193,8 +193,8 @@ Secondary considerations include:
 
 ### Related Decisions
 
-- [ADR-0001](./0001-plugin-declaration.md): **Plugin Declaration and Resources**
-- [ADR-0002](./0002-resources-registration-commands-services.md): **Resources Registration for
+- [ADR-0001](./1-plugin-declaration.md): **Plugin Declaration and Resources**
+- [ADR-0002](./2-registration-programmatic-elements.md): **Resources Registration for
   Commands and Services**
 
 ### References and Resources
