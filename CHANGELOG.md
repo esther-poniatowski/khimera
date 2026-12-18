@@ -33,3 +33,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - **Breaking:** `insert` and `+=` on a `TypeConstrainedList` or a `ComponentSet`, and `|=` on a
   `TypeConstrainedDict`, raise a `TypeError` for an invalid item and leave the container unchanged.
   They stored the item without a check.
+- The links of the README, of the usage guide and of the decision records lead to existing files.
+
+### Added
+
+- The file `CITATION.cff`, which the README names.
