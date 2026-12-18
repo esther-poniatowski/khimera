@@ -227,6 +227,5 @@ class PluginFinder(ABC):
             If not provided, all the plugins are considered regardless of the model they adhere to.
         """
         if model is None:
-            # The stored `TypeConstrainedList` is a sequence but not a `list`.
-            return self.plugins  # type: ignore[return-value]
+            return list(self.plugins)
         return [plugin for plugin in self.plugins if plugin.model == model]

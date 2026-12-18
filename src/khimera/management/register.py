@@ -177,7 +177,9 @@ class PluginRegistry:
             str, ComponentSet
         )
 
-    def get(self, key: str, name: Optional[str], enabled_only: bool = True) -> List[Component]:
+    def get(
+        self, key: str, name: Optional[str] = None, enabled_only: bool = True
+    ) -> List[Component]:
         """
         Retrieve all the components under a specific key, optionally by name and enabled status.
 
@@ -192,20 +194,16 @@ class PluginRegistry:
 
         Returns
         -------
-        ComponentSet
+        List[Component]
             All the components registered under this key, matching the name if provided, and
-            enabled if requested.
+            enabled if requested. The list is new, so changing it leaves the registry unchanged.
         """
-        # None if key not found
-        comps: ComponentSet | List[Component] | None = self.components.get(key)
-        if not comps:
-            return []
+        comps: List[Component] = list(self.components.get(key, ()))
         if name:
             comps = [comp for comp in comps if comp.name == name]
         if enabled_only:
             comps = [comp for comp in comps if comp.plugin in self.enabled]
-        # Without a filter, the result is the stored `ComponentSet`, a sequence but not a `list`.
-        return comps  # type: ignore[return-value]
+        return comps
 
     def enable(self, name: str) -> None:
         """

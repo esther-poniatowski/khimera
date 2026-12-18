@@ -224,3 +224,13 @@ def test_plugin_finder_iter(mocker: pytest_mock.MockerFixture):
     finder.store(plugin2)
     # Convert iterator to a list and compare with expected order
     assert list(iter(finder)) == [plugin1, plugin2]
+
+
+def test_plugin_finder_filter_returns_a_new_list(mocker: pytest_mock.MockerFixture):
+    """Without a model, the result is a `list` whose changes leave the finder unchanged."""
+    finder = ConcreteFinder()
+    finder.store(mock_plugin(mocker, "pluginA", "1.0.0"))
+    plugins = finder.filter(model=None)
+    assert isinstance(plugins, list)
+    plugins.clear()
+    assert len(finder.plugins) == 1

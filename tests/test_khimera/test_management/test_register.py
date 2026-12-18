@@ -267,6 +267,26 @@ def test_plugin_registry_get(
         assert comp.name in expected_components
 
 
+@pytest.mark.parametrize("enabled_only", [True, False])
+def test_plugin_registry_get_returns_a_new_list(mocker, enabled_only):
+    """The result is a `list` in every case, and changing it leaves the registry unchanged."""
+    registry = PluginRegistry()
+    registry.enabled = ["pluginA"]
+    registry.components["key"] = ComponentSet([mock_component(mocker, "comp", "pluginA")])
+    components = registry.get("key", None, enabled_only)
+    assert isinstance(components, list)
+    components.clear()
+    assert len(registry.components["key"]) == 1
+
+
+def test_plugin_registry_get_without_a_name(mocker):
+    """The name is optional: without it, all the components of the field are returned."""
+    registry = PluginRegistry()
+    registry.enabled = ["pluginA"]
+    registry.components["key"] = ComponentSet([mock_component(mocker, "comp", "pluginA")])
+    assert [comp.name for comp in registry.get("key")] == ["comp"]
+
+
 @pytest.mark.parametrize(
     "plugin_name, initial_enabled, registered, expected",
     [
