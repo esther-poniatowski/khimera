@@ -34,6 +34,7 @@ beartype.door.is_bearable(obj: object, hint: object) -> bool
     mixed types might not be detected.
 """
 
+import copy
 from collections import UserDict, UserList
 from typing import (
     TYPE_CHECKING,
@@ -42,6 +43,7 @@ from typing import (
     Iterable,
     List,
     Optional,
+    Self,
     SupportsIndex,
     Tuple,
     TypeVar,
@@ -59,6 +61,12 @@ KT = TypeVar("KT")
 
 VT = TypeVar("VT")
 """Type variable for the value type of a dictionary or list."""
+
+K2 = TypeVar("K2")
+"""Type variable for the key type of the other operand of a union."""
+
+V2 = TypeVar("V2")
+"""Type variable for the value type of the other operand of a union."""
 
 
 # --- Type Utilities -------------------------------------------------------------------------------
@@ -99,6 +107,10 @@ class TypeConstrainedList(UserList[VT], Generic[VT]):
     """
     List subclass that constrains the type of its elements.
 
+    Each operation that introduces an element checks its type, and raises a `TypeError` before any
+    change. A slice, a sum, a repetition or a copy is a list of the same class under the same
+    constraint.
+
     Arguments
     ---------
     value_type : object
@@ -116,7 +128,7 @@ class TypeConstrainedList(UserList[VT], Generic[VT]):
     >>> l.append('2')
     Traceback (most recent call last):
         ...
-    TypeError: Value must be of type int, got str
+    TypeError: Invalid value type: got str instead of int
 
     Create a type contained list directly populated with elements:
 
@@ -124,7 +136,7 @@ class TypeConstrainedList(UserList[VT], Generic[VT]):
     >>> l.append(3.0)
     Traceback (most recent call last):
         ...
-    TypeError: Value must be of type int, got float
+    TypeError: Invalid value type: got float instead of int
 
     Allowing multiple types:
 
@@ -157,6 +169,25 @@ class TypeConstrainedList(UserList[VT], Generic[VT]):
         if data:  # populate with initial data
             self.extend(data)
 
+    def _derive(self, items: List[VT]) -> Self:
+        """Build a list of the same class, under the same constraint, from items of this list.
+
+        Arguments
+        ---------
+        items : List[VT]
+            Storage of the new list, which holds items already checked.
+
+        Returns
+        -------
+        Self
+            New list.
+        """
+        # `UserList` calls the class with the items alone, but this class expects the type first,
+        # and a subclass is free to fix it. A copy carries the type in both cases.
+        derived = copy.copy(self)
+        derived.data = items
+        return derived
+
     def is_valid(self, value: Any) -> bool:
         """
         Check if the value is of the correct type, matched against the `value_type` attribute.
@@ -166,6 +197,18 @@ class TypeConstrainedList(UserList[VT], Generic[VT]):
         beartype.door.is_bearable(obj: object, hint: object) -> bool
         """
         return _fits(value, self.value_type)
+
+    @overload
+    def __getitem__(self, i: SupportsIndex) -> VT: ...
+
+    @overload
+    def __getitem__(self, i: slice) -> Self: ...
+
+    def __getitem__(self, i: SupportsIndex | slice) -> VT | Self:
+        """Override the `list` getter method to keep the constraint in a slice."""
+        if isinstance(i, slice):
+            return self._derive(self.data[i])
+        return self.data[i]
 
     @overload
     def __setitem__(self, key: SupportsIndex, value: VT) -> None: ...
@@ -211,6 +254,40 @@ class TypeConstrainedList(UserList[VT], Generic[VT]):
                 raise TypeError(self.error_message(value))
         super().extend(values)
 
+    def insert(self, i: int, item: VT) -> None:
+        """Override the insert method of `list` to constrain the type of the inserted value."""
+        if not self.is_valid(item):
+            raise TypeError(self.error_message(item))
+        super().insert(i, item)
+
+    def copy(self) -> Self:
+        """Override the copy method of `list` to keep the constraint."""
+        return copy.copy(self)
+
+    def __add__(self, other: Iterable[VT]) -> Self:
+        """Override `+` to constrain the types of the added values and of the result."""
+        result = self.copy()
+        result.extend(other)
+        return result
+
+    def __radd__(self, other: Iterable[VT]) -> Self:
+        """Override the reflected `+`, for a left operand such as a `list`."""
+        result = self._derive([])
+        result.extend(other)
+        result.data += self.data
+        return result
+
+    def __iadd__(self, other: Iterable[VT]) -> Self:
+        """Override `+=` to constrain the types of the added values."""
+        self.extend(other)
+        return self
+
+    def __mul__(self, n: int) -> Self:
+        """Override `*` to keep the constraint in the repeated list."""
+        return self._derive(self.data * n)
+
+    __rmul__ = __mul__
+
     def error_message(self, item: Any) -> str:
         """Generate an error message for an invalid item."""
         return error_message(item, self.value_type, spec="value")
@@ -222,6 +299,9 @@ class TypeConstrainedList(UserList[VT], Generic[VT]):
 class TypeConstrainedDict(UserDict[KT, VT], Generic[KT, VT]):
     """
     Dictionary subclass that constrains the types of keys and values.
+
+    Each operation that introduces a pair checks its types, and raises a `TypeError` before any
+    change. A union or a copy is a dictionary of the same class under the same constraints.
 
     Arguments
     ---------
@@ -242,7 +322,7 @@ class TypeConstrainedDict(UserDict[KT, VT], Generic[KT, VT]):
     >>> d['b'] = '2'
     Traceback (most recent call last):
         ...
-    TypeError: Value must be of type int, got str
+    TypeError: Invalid value type: got str instead of int
 
     Create a dictionary directly populated with elements:
 
@@ -250,7 +330,7 @@ class TypeConstrainedDict(UserDict[KT, VT], Generic[KT, VT]):
     >>> d['c'] = 3.0
     Traceback (most recent call last):
         ...
-    TypeError: Value must be of type int, got float
+    TypeError: Invalid value type: got float instead of int
 
     Allow multiple types for keys and values:
 
@@ -344,6 +424,55 @@ class TypeConstrainedDict(UserDict[KT, VT], Generic[KT, VT]):
             if not self.is_valid_value(value):
                 raise TypeError(self.error_message_value(value))
         super().update(pairs)
+
+    @overload
+    def __or__(self, other: UserDict[KT, VT] | dict[KT, VT]) -> Self: ...
+
+    @overload
+    def __or__(self, other: UserDict[K2, V2] | dict[K2, V2]) -> UserDict[KT | K2, VT | V2]: ...
+
+    def __or__(self, other: Any) -> Any:
+        """Override `|` to constrain the types of the united pairs and of the result."""
+        if not isinstance(other, (dict, UserDict)):
+            return NotImplemented
+        united = copy.copy(self)
+        united.update(other)
+        return united
+
+    @overload
+    def __ror__(self, other: UserDict[KT, VT] | dict[KT, VT]) -> Self: ...
+
+    @overload
+    def __ror__(self, other: UserDict[K2, V2] | dict[K2, V2]) -> UserDict[KT | K2, VT | V2]: ...
+
+    def __ror__(self, other: Any) -> Any:
+        """Override the reflected `|`, for a left operand such as a `dict`."""
+        if not isinstance(other, (dict, UserDict)):
+            return NotImplemented
+        united = copy.copy(self)
+        united.data = {}
+        united.update(other)
+        united.data.update(self.data)
+        return united
+
+    def _absorb(self, other: Any) -> Any:
+        """Add the pairs of another source in place, and check their types.
+
+        Arguments
+        ---------
+        other : Any
+            Source of the pairs, in any form that `update` accepts.
+
+        Returns
+        -------
+        Any
+            The dictionary itself.
+        """
+        self.update(other)
+        return self
+
+    # `UserDict` gives `|=` more operands than `|`, so no signature of a method agrees with both.
+    __ior__ = _absorb
 
     def error_message_key(self, item: Any) -> str:
         """Generate an error message for an invalid key."""

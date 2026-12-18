@@ -25,3 +25,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - **Breaking:** `PluginRegistry.get` and `PluginFinder.filter` return a new list in every case, as annotated.
   Without a filter, they returned the internal container, so a change of the result changed the
   registry or the finder.
+- A slice, a sum, a repetition and the method `copy` of a `TypeConstrainedList` return a list that
+  holds the items under the same type. They returned an empty list, constrained to the items taken
+  as the type.
+- The operator `|` unites a `TypeConstrainedDict` with a dictionary on either side, instead of
+  stopping on a missing argument.
+- **Breaking:** `insert` and `+=` on a `TypeConstrainedList` or a `ComponentSet`, and `|=` on a
+  `TypeConstrainedDict`, raise a `TypeError` for an invalid item and leave the container unchanged.
+  They stored the item without a check.

@@ -43,6 +43,22 @@ Type variable for the value type of a dictionary or list.
 
 alias of TypeVar(‘VT’)
 
+<a id="khimera.utils.factories.K2"></a>
+
+### *class* khimera.utils.factories.K2
+
+Type variable for the key type of the other operand of a union.
+
+alias of TypeVar(‘K2’)
+
+<a id="khimera.utils.factories.V2"></a>
+
+### *class* khimera.utils.factories.V2
+
+Type variable for the value type of the other operand of a union.
+
+alias of TypeVar(‘V2’)
+
 <a id="khimera.utils.factories.error_message"></a>
 
 ### khimera.utils.factories.error_message(item, expected_type, spec=None)
@@ -62,6 +78,10 @@ Bases: [`UserList`](https://docs.python.org/3/library/collections.html#collectio
 
 List subclass that constrains the type of its elements.
 
+Each operation that introduces an element checks its type, and raises a TypeError before any
+change. A slice, a sum, a repetition or a copy is a list of the same class under the same
+constraint.
+
 * **Parameters:**
   * **value_type** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Allowed type(s) for the list elements, under the form of a single type of a complex type
     hint. Multiple types can be allowed using a Union type.
@@ -77,7 +97,7 @@ Create an empty list constrained to contain only integers:
 >>> l.append('2')
 Traceback (most recent call last):
     ...
-TypeError: Value must be of type int, got str
+TypeError: Invalid value type: got str instead of int
 ```
 
 Create a type contained list directly populated with elements:
@@ -87,7 +107,7 @@ Create a type contained list directly populated with elements:
 >>> l.append(3.0)
 Traceback (most recent call last):
     ...
-TypeError: Value must be of type int, got float
+TypeError: Invalid value type: got float instead of int
 ```
 
 Allowing multiple types:
@@ -140,6 +160,18 @@ Override the append method of list to constrain the type of the appended value.
 
 Override the extend method of list to constrain the types of the extended values.
 
+<a id="khimera.utils.factories.TypeConstrainedList.insert"></a>
+
+#### insert(i, item)
+
+Override the insert method of list to constrain the type of the inserted value.
+
+<a id="khimera.utils.factories.TypeConstrainedList.copy"></a>
+
+#### copy()
+
+Override the copy method of list to keep the constraint.
+
 <a id="khimera.utils.factories.TypeConstrainedList.error_message"></a>
 
 #### error_message(item)
@@ -153,6 +185,9 @@ Generate an error message for an invalid item.
 Bases: [`UserDict`](https://docs.python.org/3/library/collections.html#collections.UserDict)[[`KT`](#khimera.utils.factories.KT), [`VT`](#khimera.utils.factories.VT)], [`Generic`](https://docs.python.org/3/library/typing.html#typing.Generic)[[`KT`](#khimera.utils.factories.KT), [`VT`](#khimera.utils.factories.VT)]
 
 Dictionary subclass that constrains the types of keys and values.
+
+Each operation that introduces a pair checks its types, and raises a TypeError before any
+change. A union or a copy is a dictionary of the same class under the same constraints.
 
 * **Parameters:**
   * **key_type** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Allowed type(s) for the dictionary keys, under the form of a single type of a complex type
@@ -170,7 +205,7 @@ Create an empty dictionary with string keys and integer values:
 >>> d['b'] = '2'
 Traceback (most recent call last):
     ...
-TypeError: Value must be of type int, got str
+TypeError: Invalid value type: got str instead of int
 ```
 
 Create a dictionary directly populated with elements:
@@ -180,7 +215,7 @@ Create a dictionary directly populated with elements:
 >>> d['c'] = 3.0
 Traceback (most recent call last):
     ...
-TypeError: Value must be of type int, got float
+TypeError: Invalid value type: got float instead of int
 ```
 
 Allow multiple types for keys and values:

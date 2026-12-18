@@ -13,8 +13,11 @@ khimera.utils.factories
 # pylint: disable=unused-variable
 #   Test functions are used, but pylint does not detect it.
 
+import copy
+import operator
+import pickle
 from abc import ABC, abstractmethod
-from collections import UserDict
+from collections import UserDict, UserList
 from types import MappingProxyType
 from typing import Union, List, Type
 
@@ -666,3 +669,240 @@ def test_extend_rejects_an_invalid_generator_whole():
     with pytest.raises(TypeError, match="Invalid value type"):
         tc_list.extend(item for item in [2, "three"])
     assert tc_list.data == [1]
+
+
+# --- Tests for the constraint under every operation of a list and of a dictionary -----------------
+
+
+class IntList(TypeConstrainedList[int]):
+    """Constrained list whose constructor does not take the type, as `ComponentSet`."""
+
+    def __init__(self, data=()):
+        super().__init__(int, data)
+
+
+@pytest.fixture(name="tc_list", params=["base", "subclass"])
+def fixture_tc_list(request):
+    """Constrained list of three integers, built by the base class or by a subclass."""
+    return (
+        IntList([1, 2, 3]) if request.param == "subclass" else TypeConstrainedList(int, [1, 2, 3])
+    )
+
+
+def iadd(target, other):
+    """Apply `+=`, and return the object bound to the name afterwards."""
+    target += other
+    return target
+
+
+def ior(target, other):
+    """Apply `|=`, and return the object bound to the name afterwards."""
+    target |= other
+    return target
+
+
+def imul(target, count):
+    """Apply `*=`, and return the object bound to the name afterwards."""
+    target *= count
+    return target
+
+
+@pytest.mark.parametrize(
+    "derive, expected",
+    [
+        (lambda items: items[1:], [2, 3]),
+        (lambda items: items[::-1], [3, 2, 1]),
+        (lambda items: items[3:], []),
+        (lambda items: items + [4], [1, 2, 3, 4]),
+        (lambda items: items + UserList([4]), [1, 2, 3, 4]),
+        (lambda items: items + (4,), [1, 2, 3, 4]),
+        (lambda items: [0] + items, [0, 1, 2, 3]),
+        (lambda items: items * 2, [1, 2, 3, 1, 2, 3]),
+        (lambda items: 2 * items, [1, 2, 3, 1, 2, 3]),
+        (lambda items: items.copy(), [1, 2, 3]),
+        (copy.copy, [1, 2, 3]),
+        (copy.deepcopy, [1, 2, 3]),
+        (lambda items: pickle.loads(pickle.dumps(items)), [1, 2, 3]),
+    ],
+    ids=[
+        "slice",
+        "reversed-slice",
+        "empty-slice",
+        "add-list",
+        "add-user-list",
+        "add-tuple",
+        "reflected-add",
+        "multiply",
+        "reflected-multiply",
+        "copy-method",
+        "copy",
+        "deepcopy",
+        "pickle",
+    ],
+)
+def test_list_result_keeps_the_constraint(tc_list, derive, expected):
+    """A list derived from a constrained list holds the items, the type, and its own storage."""
+    result = derive(tc_list)
+    assert type(result) is type(tc_list)
+    assert result.data == expected
+    assert result.value_type is int
+    with pytest.raises(TypeError, match="Invalid value type"):
+        result.append("invalid")
+    result.append(5)
+    assert tc_list.data == [1, 2, 3]
+
+
+@pytest.mark.parametrize(
+    "operation",
+    [
+        lambda items: items.insert(1, "invalid"),
+        lambda items: iadd(items, [4, "invalid"]),
+        lambda items: items + [4, "invalid"],
+        lambda items: ["invalid"] + items,
+        lambda items: items.append("invalid"),
+        lambda items: items.extend([4, "invalid"]),
+        lambda items: operator.setitem(items, 0, "invalid"),
+        lambda items: operator.setitem(items, slice(0, 2), [4, "invalid"]),
+    ],
+    ids=[
+        "insert",
+        "inplace-add",
+        "add",
+        "reflected-add",
+        "append",
+        "extend",
+        "setitem",
+        "setitem-slice",
+    ],
+)
+def test_list_operation_rejects_an_invalid_item(tc_list, operation):
+    """Each operation that introduces an item checks it, and leaves the list unchanged."""
+    with pytest.raises(TypeError, match="Invalid value type"):
+        operation(tc_list)
+    assert tc_list.data == [1, 2, 3]
+
+
+@pytest.mark.parametrize(
+    "operation, expected",
+    [
+        (lambda items: items.insert(1, 9), [1, 9, 2, 3]),
+        (lambda items: iadd(items, (i for i in [4, 5])), [1, 2, 3, 4, 5]),
+        (lambda items: imul(items, 2), [1, 2, 3, 1, 2, 3]),
+        (lambda items: items.pop(), [1, 2]),
+        (lambda items: items.remove(2), [1, 3]),
+        (lambda items: items.reverse(), [3, 2, 1]),
+        (lambda items: items.sort(key=lambda i: -i), [3, 2, 1]),
+        (lambda items: operator.delitem(items, slice(0, 2)), [3]),
+        (lambda items: items.clear(), []),
+    ],
+    ids=[
+        "insert",
+        "inplace-add",
+        "inplace-multiply",
+        "pop",
+        "remove",
+        "reverse",
+        "sort",
+        "delitem-slice",
+        "clear",
+    ],
+)
+def test_list_operation_changes_the_list_in_place(tc_list, operation, expected):
+    """The valid operations act on the list itself, whose type stays the same."""
+    operation(tc_list)
+    assert tc_list.data == expected
+    assert tc_list.value_type is int
+
+
+@pytest.mark.parametrize("operation", [iadd, imul], ids=["inplace-add", "inplace-multiply"])
+def test_list_inplace_operator_returns_the_same_list(tc_list, operation):
+    """An augmented assignment keeps the object bound to the name."""
+    assert operation(tc_list, [4] if operation is iadd else 2) is tc_list
+
+
+@pytest.mark.parametrize(
+    "derive, expected",
+    [
+        (lambda pairs: pairs | {"b": 3, "c": 4}, {"a": 1, "b": 3, "c": 4}),
+        (lambda pairs: pairs | UserDict({"c": 4}), {"a": 1, "b": 2, "c": 4}),
+        (lambda pairs: {"b": 3, "c": 4} | pairs, {"b": 2, "c": 4, "a": 1}),
+        (lambda pairs: UserDict({"b": 3}) | pairs, {"b": 2, "a": 1}),
+        (lambda pairs: pairs.copy(), {"a": 1, "b": 2}),
+        (copy.copy, {"a": 1, "b": 2}),
+        (copy.deepcopy, {"a": 1, "b": 2}),
+        (lambda pairs: pickle.loads(pickle.dumps(pairs)), {"a": 1, "b": 2}),
+    ],
+    ids=[
+        "or-dict",
+        "or-user-dict",
+        "reflected-or-dict",
+        "reflected-or-user-dict",
+        "copy-method",
+        "copy",
+        "deepcopy",
+        "pickle",
+    ],
+)
+def test_dict_result_keeps_the_constraint(derive, expected):
+    """A dictionary derived from a constrained one holds the pairs, the types, its own storage."""
+    tc_dict = TypeConstrainedDict(str, int, {"a": 1, "b": 2})
+    result = derive(tc_dict)
+    if type(result) is not UserDict:  # the left operand of `UserDict | ...` decides of the type
+        assert type(result) is TypeConstrainedDict
+        assert (result.key_type, result.value_type) == (str, int)
+        with pytest.raises(TypeError, match="Invalid value type"):
+            result["d"] = "invalid"
+    assert list(result.items()) == list(expected.items())
+    result["d"] = 5
+    assert tc_dict.data == {"a": 1, "b": 2}
+
+
+@pytest.mark.parametrize(
+    "operation",
+    [
+        lambda pairs: ior(pairs, {"c": 3, "d": "invalid"}),
+        lambda pairs: ior(pairs, UserDict({"c": "invalid"})),
+        lambda pairs: ior(pairs, [("c", "invalid")]),
+        lambda pairs: ior(pairs, {3: 3}),
+        lambda pairs: pairs | {"c": "invalid"},
+        lambda pairs: {"c": "invalid"} | pairs,
+        lambda pairs: pairs.setdefault("c", "invalid"),
+        lambda pairs: pairs.setdefault("c"),
+        lambda pairs: pairs.setdefault(3, 3),
+        lambda pairs: pairs.update(c="invalid"),
+        lambda pairs: operator.setitem(pairs, "c", "invalid"),
+    ],
+    ids=[
+        "inplace-or-dict",
+        "inplace-or-user-dict",
+        "inplace-or-pairs",
+        "inplace-or-key",
+        "or",
+        "reflected-or",
+        "setdefault",
+        "setdefault-none",
+        "setdefault-key",
+        "update",
+        "setitem",
+    ],
+)
+def test_dict_operation_rejects_an_invalid_pair(operation):
+    """Each operation that introduces a pair checks it, and leaves the dictionary unchanged."""
+    tc_dict = TypeConstrainedDict(str, int, {"a": 1, "b": 2})
+    with pytest.raises(TypeError, match="Invalid (key|value) type"):
+        operation(tc_dict)
+    assert tc_dict.data == {"a": 1, "b": 2}
+
+
+def test_dict_inplace_or_returns_the_same_dict():
+    """`|=` keeps the object bound to the name, and reads the sources that `update` reads."""
+    tc_dict = TypeConstrainedDict(str, int, {"a": 1})
+    assert ior(tc_dict, (pair for pair in [("b", 2)])) is tc_dict
+    assert tc_dict.data == {"a": 1, "b": 2}
+
+
+@pytest.mark.parametrize("other", [3, [("b", 2)]], ids=["integer", "pairs"])
+def test_dict_or_rejects_an_operand_that_is_not_a_dictionary(other):
+    """`|` refuses the operands that `dict` refuses."""
+    with pytest.raises(TypeError, match="unsupported operand"):
+        TypeConstrainedDict(str, int, {"a": 1}) | other  # pylint: disable=expression-not-assigned
