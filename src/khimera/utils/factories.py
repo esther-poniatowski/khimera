@@ -70,6 +70,13 @@ def error_message(item: Any, expected_type: object, spec: Optional[str] = None) 
     return f"Invalid {spec} type: got {actual_type} instead of {expected}"
 
 
+def _fits(value: object, hint: object) -> bool:
+    """Check whether a value agrees with a type or a type hint."""
+    # The containers receive their hint as an `object`, which Beartype rejects since the version
+    # 0.23: it then expects a `TypeForm`. The older versions accept the call.
+    return is_bearable(value, hint)  # type: ignore[arg-type, unused-ignore]
+
+
 # --- Type-Constrained List ------------------------------------------------------------------------
 
 
@@ -143,7 +150,7 @@ class TypeConstrainedList(UserList[VT], Generic[VT]):
         --------
         beartype.door.is_bearable(obj: object, hint: object) -> bool
         """
-        return is_bearable(value, self.value_type)
+        return _fits(value, self.value_type)
 
     @overload
     def __setitem__(self, key: SupportsIndex, value: VT) -> None: ...
@@ -265,11 +272,11 @@ class TypeConstrainedDict(UserDict[KT, VT], Generic[KT, VT]):
         --------
         beartype.door.is_bearable(obj: object, hint: object) -> bool
         """
-        return is_bearable(key, self.key_type)
+        return _fits(key, self.key_type)
 
     def is_valid_value(self, value: Any) -> bool:
         """Check if the value is of the correct type, matched against the `value_type` attribute."""
-        return is_bearable(value, self.value_type)
+        return _fits(value, self.value_type)
 
     def __setitem__(self, key: KT, value: VT) -> None:
         """Override `dict` setter method to constrain the types of the assigned key and value."""
