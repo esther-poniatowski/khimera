@@ -15,6 +15,7 @@ import pytest
 import pytest_mock
 
 from khimera.components.commands import Command, CommandSpec
+from khimera.components.metadata import MetaData, MetaDataSpec
 from khimera.management.validate import PluginValidator, ValidationResult
 from khimera.core.components import ComponentSet, Component
 from khimera.core.specifications import FieldSpec  # mocked
@@ -520,3 +521,18 @@ def test_extract_keeps_the_first_component_of_a_unique_field() -> None:
     assert isinstance(extracted.components["commands"], ComponentSet)
     assert extracted.get_names("commands") == ["first"]
     assert plugin.get_names("commands") == ["first", "second"]
+
+
+def test_extract_removes_a_field_both_invalid_and_not_unique() -> None:
+    """The field is removed as invalid, and the uniqueness constraint has no component to keep."""
+    model = PluginModel("model").add(MetaDataSpec(name="author", valid_type=str, unique=True))
+    model.add(MetaDataSpec(name="license", valid_type=str))
+    plugin = Plugin(model, "plugin").add("license", MetaData("license", "GPL"))
+    plugin.add("author", MetaData("first", 1)).add("author", MetaData("second", "Alice"))
+    validator = PluginValidator(plugin)
+    result = validator.validate()
+    assert list(result.invalid) == result.not_unique == ["author"]
+
+    extracted = validator.extract()
+
+    assert list(extracted.components) == ["license"]

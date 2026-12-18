@@ -121,6 +121,9 @@ class PluginValidator:
         """
         Extract the valid components from the plugin instance.
 
+        Each field that holds an invalid component or that the model does not declare is removed. A
+        field that admits a single component keeps its first one.
+
         Return
         ------
         valid_plugin : Plugin
@@ -136,7 +139,9 @@ class PluginValidator:
             valid_plugin.components.pop(key)  # remove invalid components
         for key in self.unknown:  # key in plugin instance
             valid_plugin.components.pop(key)  # remove unknown components
-        for key in self.not_unique:  # key in plugin instance
+        for key in self.not_unique:
+            if key not in valid_plugin.components:  # removed above, as it is also invalid
+                continue
             # Keep the first component. A slice keeps the container type that `components` requires.
             valid_plugin.components[key] = valid_plugin.components[key][:1]
         return valid_plugin
