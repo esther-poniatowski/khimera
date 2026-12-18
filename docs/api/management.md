@@ -124,6 +124,9 @@ Validate the components of the plugin instance against its model.
 
 Extract the valid components from the plugin instance.
 
+Each field that holds an invalid component or that the model does not declare is removed. A
+field that admits a single component keeps its first one.
+
 * **Returns:**
   **valid_plugin** – Plugin instance containing only the valid components.
 * **Return type:**
@@ -314,7 +317,7 @@ in the get method.
 
 <a id="khimera.management.register.PluginRegistry.get"></a>
 
-#### get(key, name, enabled_only=True)
+#### get(key, name=None, enabled_only=True)
 
 Retrieve all the components under a specific key, optionally by name and enabled status.
 
@@ -324,9 +327,9 @@ Retrieve all the components under a specific key, optionally by name and enabled
   * **enabled_only** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool) *,* *default=True*) – Whether to retrieve only components from enabled plugins.
 * **Returns:**
   All the components registered under this key, matching the name if provided, and
-  enabled if requested.
+  enabled if requested. The list is new, so changing it leaves the registry unchanged.
 * **Return type:**
-  [ComponentSet](core.md#khimera.core.components.ComponentSet)
+  List[[Component](core.md#khimera.core.components.Component)]
 
 <a id="khimera.management.register.PluginRegistry.enable"></a>
 

@@ -203,7 +203,7 @@ Initialize the dictionary with the types of its keys and values.
 * **Parameters:**
   * **key_type** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Expected type(s) or type hint (including Union types) for the dictionary keys.
   * **value_type** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Expected type(s) or type hint (including Union types) for the dictionary values.
-  * **data** (*Dict* *[*[*KT*](#khimera.utils.factories.KT) *,* [*VT*](#khimera.utils.factories.VT) *]* *,* *optional*) – Initial data to populate the dictionary with.
+  * **data** (*Mapping* *[*[*KT*](#khimera.utils.factories.KT) *,* [*VT*](#khimera.utils.factories.VT) *] or* *Iterable* *[**Tuple* *[*[*KT*](#khimera.utils.factories.KT) *,* [*VT*](#khimera.utils.factories.VT) *]* *]* *,* *optional*) – Initial data to populate the dictionary with, in any form that update accepts.
 
 <a id="khimera.utils.factories.TypeConstrainedDict.is_valid_key"></a>
 
@@ -228,7 +228,8 @@ Check if the value is of the correct type, matched against the value_type attrib
 Override dict update method to constrain the types of the updated keys and values.
 
 * **Parameters:**
-  * **other** (*Union* *[**Dict* *[*[*KT*](#khimera.utils.factories.KT) *,* [*VT*](#khimera.utils.factories.VT) *]* *,* *Iterable* *[**Tuple* *[*[*KT*](#khimera.utils.factories.KT) *,* [*VT*](#khimera.utils.factories.VT) *]* *]* *]* *,* *optional*) – Dictionary or iterable of key-value pairs to update the dictionary with.
+  * **other** (*Mapping* *[*[*KT*](#khimera.utils.factories.KT) *,* [*VT*](#khimera.utils.factories.VT) *] or* *Iterable* *[**Tuple* *[*[*KT*](#khimera.utils.factories.KT) *,* [*VT*](#khimera.utils.factories.VT) *]* *]* *,* *optional*) – Source of the new pairs, read as by dict.update: an object with a method keys, such
+    as any mapping, or an iterable of key-value pairs, such as a generator.
   * **\*\*kwargs** (*Dict* *[*[*KT*](#khimera.utils.factories.KT) *,* [*VT*](#khimera.utils.factories.VT) *]*) – Key-value pairs to update the dictionary with.
 
 > **See also**

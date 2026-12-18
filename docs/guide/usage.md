@@ -211,8 +211,9 @@ if not result.is_valid:
 
 ### Extract Valid Components
 
-`PluginValidator.extract` returns a copy of the plugin with invalid, unknown,
-and non-unique components removed.
+After `validate`, `PluginValidator.extract` returns a copy of the plugin without the
+fields that hold an invalid component or that the model does not declare. A field
+constrained to a unique component keeps its first one.
 
 ```python
 clean_plugin = validator.extract()
@@ -286,7 +287,7 @@ registry.register(plugin)
 component name and enabled status.
 
 ```python
-hooks = registry.get("on_start", name=None)
+hooks = registry.get("on_start")
 specific = registry.get("commands", name="greet")
 ```
 
@@ -344,7 +345,7 @@ After registration, the host application iterates over registered `Command`
 components and wires each into the CLI.
 
 ```python
-for cmd in registry.get("commands", name=None):
+for cmd in registry.get("commands"):
     cli.add_command(name=cmd.name, function=cmd.func, in_group=cmd.group)
 ```
 
