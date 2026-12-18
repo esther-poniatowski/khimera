@@ -106,3 +106,9 @@ def test_component_set_append_invalid():
     component_set = ComponentSet()
     with pytest.raises(TypeError):
         component_set.append(None)
+
+
+def test_component_set_from_a_generator():
+    """Every component of a generator enters the set."""
+    component_set = ComponentSet(MockComponent(name=name) for name in ("comp1", "comp2"))
+    assert [comp.name for comp in component_set] == ["comp1", "comp2"]

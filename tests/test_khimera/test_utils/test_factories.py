@@ -14,6 +14,8 @@ khimera.utils.factories
 #   Test functions are used, but pylint does not detect it.
 
 from abc import ABC, abstractmethod
+from collections import UserDict
+from types import MappingProxyType
 from typing import Union, List, Type
 
 import pytest
@@ -587,3 +589,80 @@ def test_update_invalid(key_type, value_type, update_data):
     tc_dict = TypeConstrainedDict(key_type, value_type, {"a": 1} if key_type == str else {1: "one"})
     with pytest.raises(TypeError):
         tc_dict.update(update_data)
+
+
+# --- Tests for mappings and single-use iterables --------------------------------------------------
+
+
+class KeyedSource:
+    """Source that `dict.update` reads through `keys` and `__getitem__`, without being a mapping."""
+
+    def keys(self) -> List[str]:
+        """Return the only key."""
+        return ["b"]
+
+    def __getitem__(self, key: str) -> int:
+        return 2
+
+
+@pytest.mark.parametrize(
+    "other",
+    [
+        MappingProxyType({"b": 2}),
+        UserDict({"b": 2}),
+        TypeConstrainedDict(str, int, {"b": 2}),
+        KeyedSource(),
+        (pair for pair in [("b", 2)]),
+    ],
+    ids=["mapping-proxy", "user-dict", "constrained-dict", "keyed-object", "generator"],
+)
+def test_update_accepts_every_source_of_pairs(other):
+    """`update` reads the sources that `dict.update` reads, including a generator."""
+    tc_dict = TypeConstrainedDict(str, int, {"a": 1})
+    tc_dict.update(other, c=3)
+    assert tc_dict.data == {"a": 1, "b": 2, "c": 3}
+
+
+@pytest.mark.parametrize(
+    "other",
+    [MappingProxyType({"b": "two"}), (pair for pair in [("b", 2), ("c", "three")])],
+    ids=["mapping-proxy", "generator"],
+)
+def test_update_rejects_an_invalid_source_whole(other):
+    """An invalid value raises before any pair is stored."""
+    tc_dict = TypeConstrainedDict(str, int, {"a": 1})
+    with pytest.raises(TypeError, match="Invalid value type"):
+        tc_dict.update(other)
+    assert tc_dict.data == {"a": 1}
+
+
+def test_init_dict_from_a_mapping():
+    """The initial data can be a mapping that is not a `dict`."""
+    assert TypeConstrainedDict(str, int, MappingProxyType({"a": 1})).data == {"a": 1}
+
+
+def test_list_init_accepts_a_generator():
+    """The type check does not consume the generator of the initial data."""
+    assert TypeConstrainedList(int, (i for i in [1, 2])).data == [1, 2]
+
+
+def test_extend_accepts_a_generator():
+    """The type check does not consume the generator given to `extend`."""
+    tc_list = TypeConstrainedList(int, [1, 2])
+    tc_list.extend(i for i in [3, 4])
+    assert tc_list.data == [1, 2, 3, 4]
+
+
+def test_setitem_slice_accepts_a_generator():
+    """The type check does not consume the generator assigned to a slice."""
+    tc_list = TypeConstrainedList(int, [1, 2, 3, 4])
+    tc_list[1:3] = (i for i in [20, 30])
+    assert tc_list.data == [1, 20, 30, 4]
+
+
+def test_extend_rejects_an_invalid_generator_whole():
+    """An invalid item raises before any item is stored."""
+    tc_list = TypeConstrainedList(int, [1])
+    with pytest.raises(TypeError, match="Invalid value type"):
+        tc_list.extend(item for item in [2, "three"])
+    assert tc_list.data == [1]

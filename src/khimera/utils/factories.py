@@ -35,9 +35,24 @@ beartype.door.is_bearable(obj: object, hint: object) -> bool
 """
 
 from collections import UserDict, UserList
-from typing import Generic, TypeVar, Optional, Iterable, Any, Dict, Tuple, SupportsIndex, overload
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Generic,
+    Iterable,
+    List,
+    Optional,
+    SupportsIndex,
+    Tuple,
+    TypeVar,
+    cast,
+    overload,
+)
 
 from beartype.door import is_bearable
+
+if TYPE_CHECKING:
+    from _typeshed import SupportsKeysAndGetItem
 
 KT = TypeVar("KT")
 """Type variable for the key type of a dictionary."""
@@ -172,6 +187,7 @@ class TypeConstrainedList(UserList[VT], Generic[VT]):
         if isinstance(key, slice):  # check values in slice
             if not isinstance(value, Iterable):
                 raise TypeError("For slice assignment, value must be an iterable")
+            value = list(value)  # the check would consume an iterator before the assignment
             for item in value:
                 if not self.is_valid(item):
                     raise TypeError(self.error_message(item))
@@ -189,10 +205,11 @@ class TypeConstrainedList(UserList[VT], Generic[VT]):
 
     def extend(self, other: Iterable[VT]) -> None:
         """Override the extend method of `list` to constrain the types of the extended values."""
-        for value in other:
+        values = list(other)  # the check would consume an iterator before the extension
+        for value in values:
             if not self.is_valid(value):
                 raise TypeError(self.error_message(value))
-        super().extend(other)
+        super().extend(values)
 
     def error_message(self, item: Any) -> str:
         """Generate an error message for an invalid item."""
@@ -245,7 +262,12 @@ class TypeConstrainedDict(UserDict[KT, VT], Generic[KT, VT]):
     collections.UserDict
     """
 
-    def __init__(self, key_type: object, value_type: object, data: Optional[Dict[KT, VT]] = None):
+    def __init__(
+        self,
+        key_type: object,
+        value_type: object,
+        data: "Optional[SupportsKeysAndGetItem[KT, VT] | Iterable[Tuple[KT, VT]]]" = None,
+    ):
         """
         Initialize the dictionary with the types of its keys and values.
 
@@ -255,8 +277,8 @@ class TypeConstrainedDict(UserDict[KT, VT], Generic[KT, VT]):
             Expected type(s) or type hint (including Union types) for the dictionary keys.
         value_type : object
             Expected type(s) or type hint (including Union types) for the dictionary values.
-        data : Dict[KT, VT], optional
-            Initial data to populate the dictionary with.
+        data : Mapping[KT, VT] or Iterable[Tuple[KT, VT]], optional
+            Initial data to populate the dictionary with, in any form that `update` accepts.
         """
         self.key_type = key_type
         self.value_type = value_type
@@ -286,16 +308,19 @@ class TypeConstrainedDict(UserDict[KT, VT], Generic[KT, VT]):
             raise TypeError(self.error_message_value(value))
         super().__setitem__(key, value)
 
-    # The checks below read a `dict` or pairs, and no other mapping, unlike the overridden method.
-    def update(  # type: ignore[override]
-        self, other: Dict[KT, VT] | Iterable[Tuple[KT, VT]] = (), /, **kwargs: VT
+    def update(
+        self,
+        other: "SupportsKeysAndGetItem[KT, VT] | Iterable[Tuple[KT, VT]]" = (),
+        /,
+        **kwargs: VT,
     ) -> None:
         """Override `dict` update method to constrain the types of the updated keys and values.
 
         Arguments
         ---------
-        other : Union[Dict[KT, VT], Iterable[Tuple[KT, VT]]], optional
-            Dictionary or iterable of key-value pairs to update the dictionary with.
+        other : Mapping[KT, VT] or Iterable[Tuple[KT, VT]], optional
+            Source of the new pairs, read as by `dict.update`: an object with a method `keys`, such
+            as any mapping, or an iterable of key-value pairs, such as a generator.
         **kwargs : Dict[KT, VT]
             Key-value pairs to update the dictionary with.
 
@@ -305,23 +330,20 @@ class TypeConstrainedDict(UserDict[KT, VT], Generic[KT, VT]):
             Original method documentation, using `overload` to provide various type signatures.
             See mypy issue  #1430.
         """
-        keys: Tuple[Any, ...] = ()  # initialize containers for keys and values to check
-        values: Tuple[Any, ...] = ()
-        if isinstance(other, dict):  # `other` is dict: check types for each (key, value) pair
-            keys += tuple(other.keys())
-            values += tuple(other.values())
-        elif isinstance(other, Iterable):  # `other` is iterable: check types for each pair
-            keys += tuple(k for k, _ in other)
-            values += tuple(v for _, v in other)
-        if kwargs:  # `kwargs` is dict: add keys and values to the existing ones
-            keys += tuple(kwargs.keys())
-            values += tuple(kwargs.values())
-        for key, value in zip(keys, values):
+        # The pairs are read once, since the check would consume an iterator before the update.
+        pairs: List[Tuple[Any, Any]]
+        if hasattr(other, "keys"):
+            keyed = cast("SupportsKeysAndGetItem[KT, VT]", other)
+            pairs = [(key, keyed[key]) for key in keyed.keys()]
+        else:
+            pairs = list(other)
+        pairs += kwargs.items()
+        for key, value in pairs:
             if not self.is_valid_key(key):
                 raise TypeError(self.error_message_key(key))
             if not self.is_valid_value(value):
                 raise TypeError(self.error_message_value(value))
-        super().update(other, **kwargs)
+        super().update(pairs)
 
     def error_message_key(self, item: Any) -> str:
         """Generate an error message for an invalid key."""
