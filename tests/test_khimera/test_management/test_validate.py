@@ -14,6 +14,7 @@ from typing import Any, Callable, Dict, List
 import pytest
 import pytest_mock
 
+from khimera.components.commands import Command, CommandSpec
 from khimera.management.validate import PluginValidator, ValidationResult
 from khimera.core.components import ComponentSet, Component
 from khimera.core.specifications import FieldSpec  # mocked
@@ -489,3 +490,33 @@ def test_extract(mocker, initial_components, invalid, unknown, not_unique, expec
     result = validator.extract()
     assert result.components == expected_components
     mock_plugin.copy.assert_called_once()
+
+
+# --- Tests for PluginValidator on real plugins ----------------------------------------------------
+
+
+def test_validate_reports_an_unknown_field() -> None:
+    """A field absent from the model is reported as unknown, and its components are not checked."""
+    model = PluginModel("model").add(CommandSpec(name="commands"))
+    plugin = Plugin(model, "plugin").add("other", Command("cmd", print))
+
+    result = PluginValidator(plugin).validate()
+
+    assert result.unknown == ["other"]
+    assert result.invalid == {}
+    assert not result.is_valid
+
+
+def test_extract_keeps_the_first_component_of_a_unique_field() -> None:
+    """The extracted plugin holds the first component, in the container that plugins require."""
+    model = PluginModel("model").add(CommandSpec(name="commands", unique=True))
+    plugin = Plugin(model, "plugin")
+    plugin.add("commands", Command("first", print)).add("commands", Command("second", print))
+    validator = PluginValidator(plugin)
+    validator.validate()
+
+    extracted = validator.extract()
+
+    assert isinstance(extracted.components["commands"], ComponentSet)
+    assert extracted.get_names("commands") == ["first"]
+    assert plugin.get_names("commands") == ["first", "second"]

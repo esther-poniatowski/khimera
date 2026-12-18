@@ -14,6 +14,7 @@ khimera.plugins.create
 from dataclasses import dataclass, field
 from typing import List, Dict
 
+from khimera.core.components import Component
 from khimera.plugins.create import Plugin
 
 
@@ -27,7 +28,7 @@ class ValidationResult:
     """Fields present in the plugin but not declared in the model."""
     not_unique: List[str] = field(default_factory=list)
     """Fields constrained to a unique component that contain more than one."""
-    invalid: Dict[str, list] = field(default_factory=dict)
+    invalid: Dict[str, List[Component]] = field(default_factory=dict)
     """Mapping of field names to lists of components that failed rule validation."""
     deps_unsatisfied: List[str] = field(default_factory=list)
     """Dependency specifications that the plugin does not satisfy."""
@@ -56,39 +57,42 @@ class PluginValidator:
         self.missing: List[str] = []
         self.unknown: List[str] = []
         self.not_unique: List[str] = []
-        self.invalid: Dict = {}
+        self.invalid: Dict[str, List[Component]] = {}
         self.deps_unsatisfied: List[str] = []
 
     def check_required(self) -> None:
         """Check if all required components are present in the plugin instance."""
         specs = self.model.filter(required=True)
-        self.missing = [field for field in specs if field not in self.plugin.components]
+        self.missing = [key for key in specs if key not in self.plugin.components]
 
     def check_unique(self) -> None:
         """Check if components are unique where required."""
         specs = self.model.filter(unique=True)
-        self.not_unique = [field for field in specs if len(self.plugin.get(field)) > 1]
+        self.not_unique = [key for key in specs if len(self.plugin.get(key)) > 1]
 
     def check_unknown(self) -> None:
         """Check if components are unknown."""
-        self.unknown = [field for field in self.plugin.components if field not in self.model.fields]
+        self.unknown = [key for key in self.plugin.components if key not in self.model.fields]
 
     def check_rules(self) -> None:
-        """Validate the components of the plugin instance against the rules of the model."""
-        invalid: Dict = {}
-        for field, comps in self.plugin.components.items():  # field: field name, comps: list
-            spec = self.model.get(field)  # spec to use for validation
+        """Validate the components of the plugin instance against the rules of the model.
+
+        A field absent from the model has no rule: `check_unknown` reports it.
+        """
+        invalid: Dict[str, List[Component]] = {}
+        for key, comps in self.plugin.components.items():  # key: field name, comps: list
+            spec = self.model.get(key)  # spec to use for validation
+            if spec is None:
+                continue
             invalid_components = [item for item in comps if not spec.validate(item)]
             if invalid_components:
-                invalid[field] = invalid_components
+                invalid[key] = invalid_components
         self.invalid = invalid
 
     def check_dependencies(self) -> None:
         """Check if all dependencies are satisfied in the plugin instance."""
         self.deps_unsatisfied = [
-            field
-            for field, spec in self.model.dependencies.items()
-            if not spec.validate(self.plugin)
+            key for key, spec in self.model.dependencies.items() if not spec.validate(self.plugin)
         ]
 
     def validate(self) -> ValidationResult:
@@ -133,7 +137,6 @@ class PluginValidator:
         for key in self.unknown:  # key in plugin instance
             valid_plugin.components.pop(key)  # remove unknown components
         for key in self.not_unique:  # key in plugin instance
-            valid_plugin.components[key] = [
-                valid_plugin.components[key][0]
-            ]  # keep the first component
+            # Keep the first component. A slice keeps the container type that `components` requires.
+            valid_plugin.components[key] = valid_plugin.components[key][:1]
         return valid_plugin
