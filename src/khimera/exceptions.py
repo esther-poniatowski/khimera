@@ -32,6 +32,7 @@ class PluginValidationError(KhimeraError):
 
     @staticmethod
     def _format(result: ValidationResult) -> str:
+        """Write one line per kind of problem that the validation found, under a common title."""
         parts = ["Plugin validation failed:"]
         if result.missing:
             parts.append(f"  Missing required fields: {result.missing}")

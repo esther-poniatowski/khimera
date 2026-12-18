@@ -77,7 +77,7 @@ class FromInstalledFinder(PluginFinder):
         self.app_name = app_name
         self.entry_point_group = entry_point_group or f"{self.app_name}.plugins"
 
-    def discover(self):
+    def discover(self) -> None:
         """
         Discovers plugins from entry points in the `pyproject.toml` files of plugin packages.
 
@@ -96,13 +96,13 @@ class FromInstalledFinder(PluginFinder):
                 )
             self.store(plugin)
 
-    def get_entry_points(self):
+    def get_entry_points(self) -> importlib.metadata.EntryPoints:
         """
         Finds all installed plugins that declare entry points for the host application.
 
         Returns
         -------
-        List[importlib.metadata.EntryPoint]
+        importlib.metadata.EntryPoints
             Entry points for the host application.
 
         Raises
@@ -163,7 +163,7 @@ class FromAPIFinder(PluginFinder):
         super().__init__()
         self.entry_points = list(args)
 
-    def discover(self):
+    def discover(self) -> None:
         """
         Discovers plugins specified by the user through the API.
 

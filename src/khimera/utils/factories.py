@@ -151,7 +151,7 @@ class TypeConstrainedList(UserList[VT], Generic[VT]):
     @overload
     def __setitem__(self, key: slice, value: Iterable[VT]) -> None: ...
 
-    def __setitem__(self, key, value) -> None:
+    def __setitem__(self, key: SupportsIndex | slice, value: VT | Iterable[VT]) -> None:
         """
         Override the `list` setter method to constrain the type of the assigned value.
 
@@ -171,7 +171,8 @@ class TypeConstrainedList(UserList[VT], Generic[VT]):
         else:  # check single item
             if not self.is_valid(value):
                 raise TypeError(self.error_message(value))
-        super().__setitem__(key, value)  # call superclass method
+        # The checks above make the types of `key` and `value` agree, which mypy cannot infer.
+        super().__setitem__(key, value)  # type: ignore[index, assignment]
 
     def append(self, item: VT) -> None:
         """Override the append method of `list` to constrain the type of the appended value."""
@@ -278,7 +279,10 @@ class TypeConstrainedDict(UserDict[KT, VT], Generic[KT, VT]):
             raise TypeError(self.error_message_value(value))
         super().__setitem__(key, value)
 
-    def update(self, other=(), /, **kwargs) -> None:
+    # The checks below read a `dict` or pairs, and no other mapping, unlike the overridden method.
+    def update(  # type: ignore[override]
+        self, other: Dict[KT, VT] | Iterable[Tuple[KT, VT]] = (), /, **kwargs: VT
+    ) -> None:
         """Override `dict` update method to constrain the types of the updated keys and values.
 
         Arguments

@@ -16,7 +16,7 @@ from collections import OrderedDict
 from dataclasses import dataclass
 import inspect
 from types import UnionType
-from typing import Any, Callable, Union, Optional, Type, Tuple, List, get_args, get_origin
+from typing import Any, Callable, Union, Optional, Tuple, List, get_args, get_origin
 
 from khimera.core.components import Component
 from khimera.core.specifications import FieldSpec
@@ -60,7 +60,7 @@ class Hook(Component):
     signature defined by the corresponding `HookSpec`.
     """
 
-    def __init__(self, name: str, func: Callable, description: Optional[str] = None):
+    def __init__(self, name: str, func: Callable[..., Any], description: Optional[str] = None):
         super().__init__(name=name, description=description)
         self.func = func
 
@@ -125,10 +125,10 @@ class HookSpec(FieldSpec[Hook]):
     def __init__(
         self,
         name: str,
-        arg_types: OrderedDict[str, Type],
+        arg_types: OrderedDict[str, type],
         allow_var_args: bool = False,
         allow_var_kwargs: bool = False,
-        return_type: Optional[Union[Type, Tuple[Type, ...]]] = None,
+        return_type: Optional[Union[type, Tuple[type, ...]]] = None,
         required: bool = False,
         unique: bool = True,
         description: Optional[str] = None,
@@ -145,7 +145,7 @@ class HookSpec(FieldSpec[Hook]):
         return self.check_inputs(signature) and self.check_output(signature.return_annotation)
 
     @staticmethod
-    def describe_signature(fn: Callable) -> HookSignature:
+    def describe_signature(fn: Callable[..., Any]) -> HookSignature:
         """
         Describe the signature of a function or method.
 
@@ -232,6 +232,11 @@ class HookSpec(FieldSpec[Hook]):
 
     @staticmethod
     def _annotation_runtime_types(annotation: Any) -> Optional[Tuple[type, ...]]:
+        """Return the classes that an annotation admits, or None when it states no class.
+
+        A union gives the classes of its members, and a parametrized type the class that it
+        parametrizes. An absent annotation, `Any`, and a union that holds one of them give None.
+        """
         if annotation in {inspect.Signature.empty, Any}:
             return None
         if annotation is None:
@@ -252,7 +257,8 @@ class HookSpec(FieldSpec[Hook]):
         return None
 
     @staticmethod
-    def _expected_runtime_types(expected: Union[Type, Tuple[Type, ...]]) -> Tuple[type, ...]:
+    def _expected_runtime_types(expected: Union[type, Tuple[type, ...]]) -> Tuple[type, ...]:
+        """Return the expected classes as a tuple, also when a single class is expected."""
         if isinstance(expected, tuple):
             return expected
         return (expected,)
@@ -261,8 +267,12 @@ class HookSpec(FieldSpec[Hook]):
     def _matches_annotation(
         cls,
         actual_annotation: Any,
-        expected_annotation: Union[Type, Tuple[Type, ...], Any],
+        expected_annotation: Union[type, Tuple[type, ...], Any],
     ) -> bool:
+        """Return whether every class that an annotation admits derives from an expected class.
+
+        An annotation that states no class matches only the expectation `Any`.
+        """
         if expected_annotation is Any:
             return True
         actual_types = cls._annotation_runtime_types(actual_annotation)

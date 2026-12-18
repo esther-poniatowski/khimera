@@ -65,7 +65,8 @@ class Plugin(DeepCopyable, DeepComparable):
     Provide a specific static resource processed by the host application ('input_file' field key in
     the model):
 
-    >>> plugin.add('input_file', Asset(name='my_input', package="my_pkg", file_path="assets/logo.png"))
+    >>> plugin.add('input_file',
+    ...            Asset(name='my_input', package="my_pkg", file_path="assets/logo.png"))
 
     Notes
     -----
@@ -83,22 +84,26 @@ class Plugin(DeepCopyable, DeepComparable):
       the corresponding `FieldSpec` in the model.
     """
 
-    def __init__(self, model: PluginModel, name: str, version: Optional[str] = None, **kwargs):
+    def __init__(
+        self, model: PluginModel, name: str, version: Optional[str] = None, **kwargs: Component
+    ) -> None:
         self.model = model
         self.name = name
         self.version = version
-        self.components = TypeConstrainedDict(str, ComponentSet)  # automatic type checking
+        self.components: TypeConstrainedDict[str, ComponentSet] = TypeConstrainedDict(
+            str, ComponentSet
+        )  # automatic type checking
         for key, value in kwargs.items():  # add immediate contents of kwargs
             self.add(key=key, comp=value)
 
-    def __str__(self):
+    def __str__(self) -> str:
         fields_str = ", ".join(f"{key}" for key in self.components)
         return (
             f"{self.__class__.__name__}(name='{self.name}', version='{self.version}', "
             f"model={self.model}):[{fields_str}]"
         )
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return (
             f"{self.__class__.__name__}(name='{self.name}', version='{self.version}', "
             f"model={self.model})"

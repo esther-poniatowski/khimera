@@ -44,11 +44,11 @@ class DependencySpec(Spec["Plugin"]):
         super().__init__(name=name, description=description)
         self.fields = tuple(fields)
 
-    def __str__(self):
+    def __str__(self) -> str:
         field_str = ", ".join(self.fields) if self.fields else ""
         return f"{self.__class__.__name__}('{self.name}'):[{field_str}]"
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"{self.__class__.__name__}('{self.name}')"
 
     @abstractmethod

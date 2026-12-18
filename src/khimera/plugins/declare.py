@@ -20,7 +20,7 @@ khimera.utils.mixins.DeepComparable
 # pylint: disable=disallowed-name
 #   Name `filter` is appropriate for the method in the `PluginModel` class.
 
-from typing import Optional, Type, Dict, Callable, Self, TypeAlias
+from typing import Any, Optional, Type, Dict, Callable, Self, TypeAlias
 
 from khimera.utils.factories import TypeConstrainedDict
 from khimera.utils.mixins import DeepCopyable, DeepComparable
@@ -28,8 +28,9 @@ from khimera.core.components import Component
 from khimera.core.specifications import Spec, FieldSpec
 from khimera.core.dependencies import DependencySpec
 
-# Type Aliases for `fields` and `dependencies` attributes in `PluginModel` class
-FieldSpecType: TypeAlias = TypeConstrainedDict[str, FieldSpec]
+# Type Aliases for `fields` and `dependencies` attributes in `PluginModel` class. A model mixes
+# specifications of distinct component types, so that their common type argument is `Any`.
+FieldSpecType: TypeAlias = TypeConstrainedDict[str, FieldSpec[Any]]
 DependencySpecType: TypeAlias = TypeConstrainedDict[str, DependencySpec]
 
 
@@ -116,15 +117,15 @@ class PluginModel(DeepCopyable, DeepComparable):
             f"{self.__class__.__name__}(name='{self.name}', version='{self.version}'):[{specs_str}]"
         )
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"{self.__class__.__name__}(name='{self.name}', version='{self.version}')"
 
     @property
-    def specs(self) -> Dict[str, Spec]:
+    def specs(self) -> Dict[str, Spec[Any]]:
         """All specifications in the plugin model (combined category and dependency fields)."""
         return {**self.fields, **self.dependencies}
 
-    def add(self, spec: Spec) -> Self:
+    def add(self, spec: Spec[Any]) -> Self:
         """
         Declares a `Spec` in the plugin model.
 
@@ -187,7 +188,7 @@ class PluginModel(DeepCopyable, DeepComparable):
             raise KeyError(f"Spec '{name}' not found in the plugin model")
         return self
 
-    def get(self, name: str) -> Spec | None:
+    def get(self, name: str) -> Spec[Any] | None:
         """Get a `Spec` from the plugin model by name. None if not present in the model."""
         return self.specs.get(name)
 
@@ -196,8 +197,8 @@ class PluginModel(DeepCopyable, DeepComparable):
         category: Optional[Type[Component]] = None,
         unique: Optional[bool] = None,
         required: Optional[bool] = None,
-        custom_filter: Optional[Callable[[FieldSpec], bool]] = None,
-    ) -> Dict[str, FieldSpec]:
+        custom_filter: Optional[Callable[[FieldSpec[Any]], bool]] = None,
+    ) -> Dict[str, FieldSpec[Any]]:
         """
         Filter the fields in the plugin model based on various criteria.
 
@@ -236,7 +237,7 @@ class PluginModel(DeepCopyable, DeepComparable):
         category specs.
         """
 
-        def meets_criteria(field: FieldSpec) -> bool:
+        def meets_criteria(field: FieldSpec[Any]) -> bool:
             return (
                 (category is None or field.COMPONENT_TYPE == category)
                 and (unique is None or field.unique == unique)

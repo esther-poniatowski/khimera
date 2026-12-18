@@ -5,13 +5,13 @@ khimera.management.register
 Registers plugins on the host application side.
 """
 
-from typing import Dict, List, TypeVar, Optional, Protocol, runtime_checkable
+from typing import List, Type, TypeVar, Optional, Protocol, runtime_checkable
 import warnings
 
 from khimera.utils.factories import TypeConstrainedDict
 from khimera.plugins.create import Plugin
 from khimera.core.components import Component, ComponentSet
-from khimera.management.validate import PluginValidator, ValidationResult
+from khimera.management.validate import PluginValidator
 from khimera.exceptions import PluginConflictError, PluginValidationError, PluginNotFoundError
 
 E = TypeVar("E", bound=Plugin | Component)
@@ -49,6 +49,13 @@ class RaiseOnConflict:
     """Raises ``PluginConflictError`` when a conflict occurs."""
 
     def resolve(self, new: Plugin | Component) -> None:
+        """Refuse the new element.
+
+        Raises
+        ------
+        PluginConflictError
+            In every case, with the name of the element.
+        """
         raise PluginConflictError(f"Aborted: name '{new.name}' already registered.")
 
 
@@ -56,6 +63,7 @@ class OverrideOnConflict:
     """Replaces the existing element with the new one, emitting a warning."""
 
     def resolve(self, new: Plugin | Component) -> Plugin | Component:
+        """Return the new element, which takes the place of the existing one."""
         warnings.warn(f"Overridden: name '{new.name}' already registered.", UserWarning)
         return new
 
@@ -64,8 +72,8 @@ class IgnoreOnConflict:
     """Keeps the existing element and discards the new one, emitting a warning."""
 
     def resolve(self, new: Plugin | Component) -> None:
+        """Discard the new element, by returning ``None``."""
         warnings.warn(f"Ignored: name '{new.name}' already registered.", UserWarning)
-        return None
 
 
 class ConflictResolver:
@@ -89,7 +97,8 @@ class ConflictResolver:
         E | None
             Resolved element to register, or ``None`` to discard.
         """
-        return self.strategy.resolve(new)
+        # A strategy returns an element of the kind of `new`, which its protocol does not state.
+        return self.strategy.resolve(new)  # type: ignore[return-value]
 
 
 # --- Plugin Registry ------------------------------------------------------------------------------
@@ -121,7 +130,8 @@ class PluginRegistry:
     >>> def plugin_hook(arg) -> bool:
     ...     print(arg)
     >>> plugin.add('hook', Hook(name="my_hook", callable=plugin_hook))
-    >>> plugin.add('input_file', Asset(name="logo", package="my_package", file_path="assets/logo.png"))
+    >>> plugin.add('input_file',
+    ...            Asset(name="logo", package="my_package", file_path="assets/logo.png"))
 
     Register the plugin in the registry:
 
@@ -154,18 +164,20 @@ class PluginRegistry:
 
     def __init__(
         self,
-        resolver=None,
-        validator_type=PluginValidator,
-        enable_by_default=True,
-    ):
+        resolver: Optional[ConflictResolver] = None,
+        validator_type: Type[PluginValidator] = PluginValidator,
+        enable_by_default: bool = True,
+    ) -> None:
         self.resolver = resolver or ConflictResolver()
         self.validator_type = validator_type
         self.enable_by_default = enable_by_default
-        self.plugins = TypeConstrainedDict(str, Plugin)
+        self.plugins: TypeConstrainedDict[str, Plugin] = TypeConstrainedDict(str, Plugin)
         self.enabled: List[str] = []
-        self.components = TypeConstrainedDict(str, ComponentSet)
+        self.components: TypeConstrainedDict[str, ComponentSet] = TypeConstrainedDict(
+            str, ComponentSet
+        )
 
-    def get(self, key: str, name: Optional[str], enabled_only=True) -> List[Component]:
+    def get(self, key: str, name: Optional[str], enabled_only: bool = True) -> List[Component]:
         """
         Retrieve all the components under a specific key, optionally by name and enabled status.
 
@@ -184,14 +196,16 @@ class PluginRegistry:
             All the components registered under this key, matching the name if provided, and
             enabled if requested.
         """
-        comps = self.components.get(key)  # None if key not found
+        # None if key not found
+        comps: ComponentSet | List[Component] | None = self.components.get(key)
         if not comps:
             return []
         if name:
             comps = [comp for comp in comps if comp.name == name]
         if enabled_only:
             comps = [comp for comp in comps if comp.plugin in self.enabled]
-        return comps
+        # Without a filter, the result is the stored `ComponentSet`, a sequence but not a `list`.
+        return comps  # type: ignore[return-value]
 
     def enable(self, name: str) -> None:
         """
@@ -244,7 +258,7 @@ class PluginRegistry:
         result = validator.validate()
         if not result.is_valid:
             raise PluginValidationError(result)
-        new = plugin
+        new: Plugin | None = plugin
         existing_name = plugin.name if plugin.name in self.plugins else None
         was_enabled = existing_name in self.enabled if existing_name else False
         if existing_name is not None:  # trigger conflict resolution

@@ -50,10 +50,10 @@ class Spec(ABC, Generic[O], DeepCopyable, DeepComparable):
         self.name = name
         self.description = description
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{type(self).__name__}('{self.name}'): {self.description}"
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"{type(self).__name__}('{self.name}')"
 
     @abstractmethod
@@ -111,10 +111,10 @@ class FieldSpec(Spec[C], Generic[C]):
         self.required = required
         self.unique = unique
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{type(self).__name__}('{self.name}'): {self.description}"
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"{type(self).__name__}('{self.name}')"
 
     @abstractmethod

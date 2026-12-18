@@ -12,7 +12,7 @@ khimera.core.specifications.FieldSpec
     Abstract base class for defining constraints and validations for components in a plugin model.
 """
 
-from typing import Callable, Optional, Type, Tuple
+from typing import Any, Callable, Optional, Tuple
 
 from khimera.core.specifications import FieldSpec
 from khimera.core.components import Component
@@ -32,7 +32,9 @@ class APIExtension(Component):
         Human-readable description.
     """
 
-    def __init__(self, name: str, extension: Callable | Type, description: Optional[str] = None):
+    def __init__(
+        self, name: str, extension: Callable[..., Any] | type, description: Optional[str] = None
+    ):
         super().__init__(name=name, description=description)
         self.extension = extension
 
@@ -104,7 +106,7 @@ class APIExtensionSpec(FieldSpec[APIExtension]):
     def __init__(
         self,
         name: str,
-        valid_types: Optional[Tuple[Type, ...]] = None,
+        valid_types: Optional[Tuple[type, ...]] = None,
         check_inheritance: bool = False,
         required: bool = False,
         unique: bool = False,
@@ -121,5 +123,4 @@ class APIExtensionSpec(FieldSpec[APIExtension]):
         extension = obj.extension
         if self.check_inheritance:  # check for inheritance
             return isinstance(extension, type) and issubclass(extension, self.valid_types)
-        else:  # check for instance of valid type
-            return isinstance(extension, self.valid_types)
+        return isinstance(extension, self.valid_types)  # check for instance of valid type

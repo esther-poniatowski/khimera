@@ -8,7 +8,7 @@ Mixin classes for common functionality in custom classes and objects with nested
 import copy
 from typing import Self
 
-from deepdiff import DeepDiff
+from deepdiff.diff import DeepDiff
 
 
 class DeepCopyable:
@@ -34,7 +34,7 @@ class DeepComparable:
     deepdiff.DeepDiff
     """
 
-    def __eq__(self, other):
+    def __eq__(self, other: object) -> bool:
         """Compare the object with another object by deep comparison."""
         if not isinstance(other, self.__class__):
             return False

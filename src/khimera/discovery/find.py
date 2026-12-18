@@ -7,7 +7,7 @@ Discovers plugins on the host application side.
 
 from abc import ABC, abstractmethod
 import importlib.metadata
-from typing import Optional, List
+from typing import Iterator, Optional, List
 
 from khimera.utils.factories import TypeConstrainedList
 from khimera.plugins.declare import PluginModel
@@ -90,7 +90,8 @@ class PluginEntryPoint:
             Referenced `Plugin` object.
         """
         module = importlib.import_module(self.module)
-        return getattr(module, self.attr)
+        plugin: Plugin = getattr(module, self.attr)
+        return plugin
 
 
 # --- Abstract Strategy - PluginFinder -------------------------------------------------------------
@@ -131,14 +132,13 @@ class PluginFinder(ABC):
     named, which allows to store multiple plugins of the same name but different versions.
     """
 
-    def __init__(self):
-        self.plugins = TypeConstrainedList(Plugin)
+    def __init__(self) -> None:
+        self.plugins: TypeConstrainedList[Plugin] = TypeConstrainedList(Plugin)
         """All the discovered plugins."""
 
     @abstractmethod
-    def discover(self):
+    def discover(self) -> None:
         """Discovers plugins by implementing the discovery strategy."""
-        pass
 
     def store(self, plugin: Plugin) -> None:
         """
@@ -150,7 +150,7 @@ class PluginFinder(ABC):
         """
         self.plugins.append(plugin)
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[Plugin]:
         """Iterates over the discovered plugins."""
         return iter(self.plugins)
 
@@ -213,7 +213,10 @@ class PluginFinder(ABC):
             )
         return found[0]
 
-    def filter(self, model: Optional[PluginModel]) -> List[Plugin]:
+    # The public name is that of the same operation in `PluginModel` and `Plugin`.
+    def filter(  # pylint: disable=disallowed-name
+        self, model: Optional[PluginModel]
+    ) -> List[Plugin]:
         """
         Filter the discovered plugins by model.
 
@@ -224,5 +227,6 @@ class PluginFinder(ABC):
             If not provided, all the plugins are considered regardless of the model they adhere to.
         """
         if model is None:
-            return self.plugins
+            # The stored `TypeConstrainedList` is a sequence but not a `list`.
+            return self.plugins  # type: ignore[return-value]
         return [plugin for plugin in self.plugins if plugin.model == model]

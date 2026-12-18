@@ -15,7 +15,7 @@ khimera.utils.mixins.DeepComparable
 """
 
 from abc import ABC
-from typing import Optional, Type
+from typing import Iterable, Optional, Type
 
 from khimera.utils.factories import TypeConstrainedList
 from khimera.utils.mixins import DeepCopyable, DeepComparable
@@ -40,14 +40,14 @@ class Component(ABC, DeepCopyable, DeepComparable):
         self.plugin: Optional[str] = None
         """Plugin instance name to which the component is attached, once registered."""
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{type(self).__name__}('{self.name}'): {self.description}"
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"{type(self).__name__}('{self.name}')"
 
     @property
-    def category(self) -> Type:
+    def category(self) -> Type["Component"]:
         """Category of the component."""
         return type(self)
 
@@ -91,11 +91,11 @@ class ComponentSet(TypeConstrainedList[Component]):
         Factory class for creating type constrained lists.
     """
 
-    def __init__(self, data=None):
-        super().__init__(Component, data)
+    def __init__(self, data: Optional[Iterable[Component]] = None) -> None:
+        super().__init__(Component, () if data is None else data)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{type(self).__name__}({[str(comp) for comp in self]})"
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"{type(self).__name__}({[repr(comp) for comp in self]})"

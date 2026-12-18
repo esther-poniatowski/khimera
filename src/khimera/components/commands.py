@@ -12,7 +12,7 @@ khimera.core.specifications.FieldSpec
     Abstract base class for defining constraints and validations for components in a plugin model.
 """
 
-from typing import Callable, Optional, Set
+from typing import Any, Callable, Optional, Set
 
 from khimera.core.components import Component
 from khimera.core.specifications import FieldSpec
@@ -42,7 +42,7 @@ class Command(Component):
     def __init__(
         self,
         name: str,
-        func: Callable,
+        func: Callable[..., Any],
         group: Optional[str] = None,
         description: Optional[str] = None,
     ):

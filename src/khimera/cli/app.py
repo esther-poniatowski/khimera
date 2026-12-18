@@ -6,12 +6,12 @@ Provides a custom CLI class which inherits from a `Typer` application, with addi
 structured command registration.
 """
 
-from typing import Optional, Self, Dict, Callable
+from typing import Any, Optional, Self, Dict, Callable
 
 import typer
 
 
-class CliApp(typer.Typer):  # pylint: disable=unused-variable
+class CliApp(typer.Typer):
     """
     Extends Typer with additional functionality for structured command registration.
 
@@ -136,7 +136,7 @@ class CliApp(typer.Typer):  # pylint: disable=unused-variable
         the command function, use the `command` attribute.
     """
 
-    def __init__(self, app: Optional[typer.Typer] = None, **kwargs):
+    def __init__(self, app: Optional[typer.Typer] = None, **kwargs: Any) -> None:
         """Initialize the custom CLI wrapper."""
         # Create new Typer instance
         super().__init__(no_args_is_help=True, **kwargs)
@@ -150,7 +150,7 @@ class CliApp(typer.Typer):  # pylint: disable=unused-variable
         self.groups_index: Dict[str, int] = {}
         self.commands_index: Dict[str, int] = {}
 
-    def default_callback(self):
+    def default_callback(self) -> None:
         """Default CLI entry point when no command is provided or execution fails."""
 
     def has_group(self, name: str) -> bool:
@@ -233,7 +233,9 @@ class CliApp(typer.Typer):  # pylint: disable=unused-variable
         self.groups_index[name] = len(self.registered_groups) - 1  # group index in main app
         return new_app
 
-    def add_command(self, name: str, function: Callable, in_group: Optional[str] = None) -> None:
+    def add_command(
+        self, name: str, function: Callable[..., Any], in_group: Optional[str] = None
+    ) -> None:
         """
         Dynamically register a command inside a specific group.
 
