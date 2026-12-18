@@ -110,7 +110,7 @@ def mock_plugin(
             for key, names in components.items()
         }
     else:
-        plugin_comps = {"key1": ComponentSet([mocker.Mock(spec=Component, name="compA")])}
+        plugin_comps = {"key1": ComponentSet([mock_component(mocker, "compA", plugin=name)])}
     plugin = mocker.Mock(spec=Plugin)
     plugin.configure_mock(name=name, model=mocker.Mock(spec=PluginModel), components=plugin_comps)
     return plugin
