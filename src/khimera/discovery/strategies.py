@@ -138,7 +138,7 @@ class FromAPIFinder(PluginFinder):
     Any user can develop plugins for the host application, for instance in distinct modules stored
     in a specific directory of the  user's project:
 
-    .. code-block:: plaintext
+    .. code-block:: text
 
         .
         ├── main.py
