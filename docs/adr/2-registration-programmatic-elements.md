@@ -6,19 +6,15 @@
 
 ## Problem Statement
 
-Khimera provides a **plugin discovery and resource management system** for client applications.
-Plugins may extend the application by **registering commands and programmatic services**, which
-should be integrated into the main application dynamically.
+Khimera provides a **plugin discovery and resource management system** for client applications. Plugins may extend the application by **registering commands and programmatic services**, which should be integrated into the main application dynamically.
 
 Central question to be addressed:
 
-How should plugins register commands and services in a structured, flexible, and maintainable
-manner?
+How should plugins register commands and services in a structured, flexible, and maintainable manner?
 
 Secondary considerations include:
 
-1. Should plugins register their resources via explicit function calls or declarative
-   decorators?
+1. Should plugins register their resources via explicit function calls or declarative decorators?
 2. How should the registration process interact with the main application and Khimera?
 3. How can multiple plugins register similar resources without conflicts?
 
@@ -26,16 +22,11 @@ Secondary considerations include:
 
 ## Decision Drivers
 
-- **Modularity**: The registration mechanism should allow plugins to define independent extensions
-  without modifying the core system.
-- **Extensibility**: The approach should support future adaptations, including additional types of
-  registrable resources.
-- **Usability**: Plugin authors should be able to define resources in an intuitive and predictable
-  manner.
-- **Separation of Concerns**: The registration logic should be independent of plugin discovery and
-  execution.
-- **Correctness**: The system should prevent registration conflicts and ensure deterministic
-  behavior.
+- **Modularity**: The registration mechanism should allow plugins to define independent extensions without modifying the core system.
+- **Extensibility**: The approach should support future adaptations, including additional types of registrable resources.
+- **Usability**: Plugin authors should be able to define resources in an intuitive and predictable manner.
+- **Separation of Concerns**: The registration logic should be independent of plugin discovery and execution.
+- **Correctness**: The system should prevent registration conflicts and ensure deterministic behavior.
 
 ---
 
@@ -44,8 +35,7 @@ Secondary considerations include:
 ### Option 1: Function-Based Registration (Explicit)
 
 - Plugins implement explicit registration functions that must be called after discovery.
-- Each function receives a registration interface (e.g., `cli`, `service_registry`) and adds its
-  resources.
+- Each function receives a registration interface (e.g., `cli`, `service_registry`) and adds its resources.
 
   ```python
   def register_commands(cli):
@@ -79,8 +69,7 @@ Secondary considerations include:
 ### Option 3: Registration via a Khimera-Provided Registrator
 
 - Plugins import a registration function or class from Khimera and use it explicitly.
-- The registrator stores the registered resources in a structured way, instead of relying on
-  decorators or explicit function calls.
+- The registrator stores the registered resources in a structured way, instead of relying on decorators or explicit function calls.
 
 #### Approach 1: Function-Based Registrator
 
@@ -91,7 +80,7 @@ register_command("plugin-cmd", plugin_command)
 register_service("plugin-function", plugin_function)
 ```
 
-- Commands and services are explicitly registered using Khimera’s registrator.
+- Commands and services are explicitly registered using Khimera's registrator.
 - This approach removes the need for decorators or explicit registration functions inside plugins.
 
 #### Approach 2: Class-Based Registrator
@@ -120,8 +109,7 @@ registrator.register_service("plugin-function", plugin_function)
   - **Control**: Plugins can define **when and how** their resources are registered.
 
 * **Cons**:
-  - **Requires explicit calls**: Plugins must manually invoke `register_commands()` and
-    `register_services()`.
+  - **Requires explicit calls**: Plugins must manually invoke `register_commands()` and `register_services()`.
   - **Boilerplate code**: Every plugin must define registration functions.
 
 #### Option 2: Decorator-Based Registration (Declarative)
@@ -132,8 +120,7 @@ registrator.register_service("plugin-function", plugin_function)
 
 * **Cons**:
   - **Implicit behavior**: Registration happens as a side effect of module loading.
-  - **Potential conflicts**: Multiple plugins registering the same function name may lead to
-    unintended overrides.
+  - **Potential conflicts**: Multiple plugins registering the same function name may lead to unintended overrides.
 
 #### Option 3: Registration via a Khimera-Provided Registrator
 
@@ -143,7 +130,7 @@ registrator.register_service("plugin-function", plugin_function)
   - **Standardization**, ensuring a consistent API.
 
 * **Cons**:
-  - Plugins must import and use Khimera’s registrator.
+  - Plugins must import and use Khimera's registrator.
   - Less flexible than a function-based approach, as it relies on a pre-defined registration API.
 
 ---
@@ -168,32 +155,22 @@ registrator.register_service("plugin-function", plugin_function)
 
 **Justification**:
 
-- **Standardized approach**: Ensures a consistent API for plugins, making extensions easier to
-  manage.
-- **No hidden side effects**: Unlike decorators, plugins must explicitly register their resources,
-  reducing accidental overrides.
-- **Centralized control**: The registrator can validate, track, and resolve conflicts during
-  registration.
+- **Standardized approach**: Ensures a consistent API for plugins, making extensions easier to manage.
+- **No hidden side effects**: Unlike decorators, plugins must explicitly register their resources, reducing accidental overrides.
+- **Centralized control**: The registrator can validate, track, and resolve conflicts during registration.
 
 **Discarded options**:
 
-- **Function-Based Registration**: Requires explicit calls for every plugin, leading to unnecessary
-  complexity.
+- **Function-Based Registration**: Requires explicit calls for every plugin, leading to unnecessary complexity.
 - **Decorator-Based Registration**: Implicit behavior leads to conflicts, making debugging harder.
 
 ### Final Answers
 
-1. **How should plugins register their resources?**
-   Plugins should import `PluginRegistrator` from Khimera and use its `register_command()` and
-   `register_service()` methods to register their resources.
+1. **How should plugins register their resources?** Plugins should import `PluginRegistrator` from Khimera and use its `register_command()` and `register_service()` methods to register their resources.
 
-2. **How should the registration process interact with the main application and Khimera?**
-   The registrator stores registered resources centrally, allowing the main application to retrieve
-   and manage them.
+2. **How should the registration process interact with the main application and Khimera?** The registrator stores registered resources centrally, allowing the main application to retrieve and manage them.
 
-3. **How can multiple plugins register similar resources without conflicts?**
-   The registrator validates and resolves conflicts before adding resources. If multiple versions
-   exist, they can be stored as alternatives.
+3. **How can multiple plugins register similar resources without conflicts?** The registrator validates and resolves conflicts before adding resources. If multiple versions exist, they can be stored as alternatives.
 
 ---
 
@@ -202,8 +179,7 @@ registrator.register_service("plugin-function", plugin_function)
 - `PluginRegistrator` must be implemented.
 - Conflicts must be resolved during registration.
 - Documentation must clearly define how plugins use the registrator.
-- Existing function-based and decorator-based registration should be deprecated in favor of this
-  approach.
+- Existing function-based and decorator-based registration should be deprecated in favor of this approach.
 
 ---
 

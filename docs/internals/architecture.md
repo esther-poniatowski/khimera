@@ -19,13 +19,11 @@ khimera/
 
 - `archive/`: Archived files and logs.
 - `config/`: Configuration files for various tools.
-- `docs/`: Documentation files in Markdown for direct access, source files and configuration for
-  Sphinx.
+- `docs/`: Documentation files in Markdown for direct access, source files and configuration for Sphinx.
 - `src/`: Source code of the project.
 - `tests/`: Unit tests for the project.
 
-For configuration files (e.g. `pyproject.toml`, `khimera.code-workspace`), refer to [the respective
-  documentation](docs/configuration.md) for details on their content and purpose.
+For configuration files (e.g. `pyproject.toml`, `khimera.code-workspace`), refer to [the respective documentation](docs/configuration.md) for details on their content and purpose.
 
 ## Source Code Directory
 
@@ -60,10 +58,8 @@ src/
     └── utils/
 ```
 
-- `core/`: Core classes and interfaces for defining the building blocks of plugin models and
-  instances.
-- `components/`: Specific plugin components that typically contribute to a host application
-  (metadata, commands, API, hooks, assets).
+- `core/`: Core classes and interfaces for defining the building blocks of plugin models and instances.
+- `components/`: Specific plugin components that typically contribute to a host application (metadata, commands, API, hooks, assets).
 - `plugins/`: Factories to declare plugin models and create plugin instances.
 - `management/`: Management of the plugins across their lifecycle in the host application.
 - `discovery/`: Discovery of plugins and their components in the host application.

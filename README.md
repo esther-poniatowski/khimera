@@ -24,34 +24,23 @@ Equips Python applications with a structured plugin system.
 
 ### Motivation
 
-A plugin system poses two tightly coupled challenges: implementing a structured and
-extensible architecture on the host side, and conforming to a standardized interface
-on the plugin side. Without a formalized framework, host
-developers must manually discover, validate, and register plugins, while plugin
-developers must reverse-engineer the host's expectations.
+A plugin system poses two tightly coupled challenges: implementing a structured and extensible architecture on the host side, and conforming to a standardized interface on the plugin side. Without a formalized framework, host developers must manually discover, validate, and register plugins, while plugin developers must reverse-engineer the host's expectations.
 
 ### Advantages
 
-- **Host applications** — define plugin interfaces, discover and register plugins,
-  and coordinate execution.
-- **Plugin developers** — implement compliant modules with minimal boilerplate
-  following validated specs.
+- **Host applications** — define plugin interfaces, discover and register plugins, and coordinate execution.
+- **Plugin developers** — implement compliant modules with minimal boilerplate following validated specs.
 - **End users** — install and activate plugins transparently.
 
 ---
 
 ## Features
 
-- [X] **Plugin specification**: Define a common interface ensuring plugin compatibility
-  with the host application.
-- [ ] **Plugin discovery**: Locate plugins from multiple sources, triggered
-  automatically or manually.
-- [X] **Plugin validation**: Validate plugin schema conformance and host
-  compatibility.
-- [ ] **Plugin registration**: Enable, disable, and organize plugins for flexible
-  host integration.
-- [X] **Extensible CLI**: Extend the command-line interface with commands that plugins
-  provide.
+- [X] **Plugin specification**: Define a common interface ensuring plugin compatibility with the host application.
+- [ ] **Plugin discovery**: Locate plugins from multiple sources, triggered automatically or manually.
+- [X] **Plugin validation**: Validate plugin schema conformance and host compatibility.
+- [ ] **Plugin registration**: Enable, disable, and organize plugins for flexible host integration.
+- [X] **Extensible CLI**: Extend the command-line interface with commands that plugins provide.
 
 ---
 
@@ -87,8 +76,7 @@ plugin.add("commands", my_command_component)
 | [Architecture](docs/internals/architecture.md) | Design, module organization |
 | [Dependencies](docs/internals/dependencies.md) | Dependency graph |
 
-Full API documentation and rendered guides are also available at
-[esther-poniatowski.github.io/khimera](https://esther-poniatowski.github.io/khimera/).
+Full API documentation and rendered guides are also available at [esther-poniatowski.github.io/khimera](https://esther-poniatowski.github.io/khimera/).
 
 ---
 
@@ -104,12 +92,10 @@ Contribution guidelines are described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Author**: @esther-poniatowski
 
-For academic use, the GitHub "Cite this repository" feature generates citations in
-various formats. The [citation metadata](CITATION.cff) file is also available.
+For academic use, the GitHub "Cite this repository" feature generates citations in various formats. The [citation metadata](CITATION.cff) file is also available.
 
 ---
 
 ## License
 
-This project is licensed under the terms of the
-[GNU General Public License v3.0](LICENSE).
+This project is licensed under the terms of the [GNU General Public License v3.0](LICENSE).
